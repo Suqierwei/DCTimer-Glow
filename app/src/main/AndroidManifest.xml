@@ -35,13 +35,99 @@
             android:name=".activity.MainActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|uiMode"
             android:exported="true"
-            android:windowSoftInputMode="adjustPan">
+            android:windowSoftInputMode="adjustPan" />
+        <!-- Built-in icon variants. LauncherGlowCube is the default entry; the others are enabled on demand. -->
+        <activity-alias
+            android:name=".activity.LauncherGlowCube"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_cube"
+            android:roundIcon="@mipmap/ic_glow_cube_round"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias
+            android:name=".activity.LauncherGlowTheme1"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_theme1"
+            android:roundIcon="@mipmap/ic_glow_theme1"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".activity.LauncherGlowTheme2"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_theme2"
+            android:roundIcon="@mipmap/ic_glow_theme2"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".activity.LauncherGlowTheme3"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_theme3"
+            android:roundIcon="@mipmap/ic_glow_theme3"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".activity.LauncherGlowTheme4"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_theme4"
+            android:roundIcon="@mipmap/ic_glow_theme4"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".activity.LauncherGlowTheme5"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_theme5"
+            android:roundIcon="@mipmap/ic_glow_theme5"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".activity.LauncherGlowTheme6"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_glow_theme6"
+            android:roundIcon="@mipmap/ic_glow_theme6"
+            android:label="@string/app_name"
+            android:targetActivity=".activity.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
         <activity
             android:name=".activity.SessionActivity"
             android:configChanges="orientation|keyboardHidden|screenSize|uiMode"

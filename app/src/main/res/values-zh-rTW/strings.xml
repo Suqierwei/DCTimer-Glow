@@ -302,6 +302,10 @@
     <string name="glow_keep_custom">勾選將重設計時器和公式的字型、字級、顏色與不透明度。預設保留手動設定。自選圖片和影片仍可復原。</string>
     <string name="glow_custom_icon">✨ 自訂圖示</string>
     <string name="glow_default_icon">預設圖示</string>
+    <string name="glow_launcher_builtin">切換內建圖示</string>
+    <string name="glow_launcher_cube">Glow 水晶魔方</string>
+    <string name="glow_launcher_switched">已切換圖示，桌面可能需要幾秒刷新。</string>
+    <string name="glow_launcher_failed">目前桌面不支援切換內建圖示。</string>
     <string name="glow_title_preset">✨ Glow 動漫主題</string>
     <string name="glow_title_formula_font">公式字體</string>
     <string name="glow_video_failed">這個影片在目前裝置上無法播放，已回到動漫背景</string>

@@ -18,3 +18,7 @@
 每套包含观察进入、轻滴、急促双响、超时及开始和停止 6 个短音。音频用 tools/sunburst_audio.py 合成，使用系统媒体音量。音效页可分别关闭。原有 8 秒和 12 秒报时独立。预览图与试听是排版示意和 PCM 拼接，并非真机截图或录音。
 
 构建：JDK 17 或 21、Android SDK 35、Gradle 8.11.1。Windows 建议在纯英文路径执行 gradlew.bat testDebugUnitTest assembleDebug。发布版通过本机 Gradle 属性 releaseStoreFile、releaseKeyAlias、releaseStorePassword、releaseKeyPassword 配置签名，再执行 assembleRelease。请将私有签名材料保存在工程外。旧版升级前备份成绩。横竖屏、蓝牙设备、系统字体缩放、音频延迟和实机安装仍需设备确认。
+
+## 内置图标切换（2.4.9）
+
+设置 → 界面 → 自定义应用图标 → **切换内置图标**，内置「Glow 水晶魔方」与六套 Sunburst 角色图标共 7 套。实现使用 7 个 Manifest `activity-alias` 入口，通过 `PackageManager.setComponentEnabledSetting()` 先启用目标再禁用其他别名，无需 root。切换桌面可能需要几秒刷新，部分桌面会重建应用入口。Android 仍不允许普通应用用任意运行时位图重写包图标；上传裁切图继续显示在侧边抽屉，并通过 Android 8.0+ 固定快捷方式实现桌面自定义图标。

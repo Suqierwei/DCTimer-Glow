@@ -6726,6 +6726,8 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         final boolean hasIcon = GlowTheme.customIcon && GlowIconManager.iconFile(this).exists();
         final List<String> options = new ArrayList<>();
         final List<Integer> actions = new ArrayList<>();
+        options.add(getString(R.string.glow_launcher_builtin));
+        actions.add(3);
         options.add(hasIcon ? "更换图片并裁切" : "上传图片并裁切");
         actions.add(0);
         if (hasIcon) {
@@ -6740,13 +6742,35 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 .setTitle("🎨  自定义应用图标")
                 .setItems(options.toArray(new String[0]), (dialog, which) -> {
                     int action = actions.get(which);
-                    if (action == 0) {
+                    if (action == 3) {
+                        showLauncherIconPicker();
+                    } else if (action == 0) {
                         selectGlowIcon();
                     } else if (action == 1) {
                         pinGlowIcon();
                     } else {
                         resetGlowIcon();
                     }
+                }).setNegativeButton(R.string.btn_cancel, null).show();
+    }
+
+    private void showLauncherIconPicker() {
+        String[] names = new String[GlowLauncherIconManager.BUILTIN_COUNT];
+        names[0] = getString(R.string.glow_launcher_cube);
+        String[] themeNames = getResources().getStringArray(R.array.opt_glow_preset);
+        for (int i = 1; i < names.length; i++) names[i] = themeNames[i];
+        new AlertDialog.Builder(context)
+                .setTitle(R.string.glow_launcher_builtin)
+                .setSingleChoiceItems(names, GlowLauncherIconManager.activeIndex(this), (dialog, which) -> {
+                    boolean ok = GlowLauncherIconManager.apply(MainActivity.this, which);
+                    if (ok) {
+                        updateDrawerIcon();
+                        if (stAdapter != null) stAdapter.reload();
+                        Toast.makeText(context, R.string.glow_launcher_switched, Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(context, R.string.glow_launcher_failed, Toast.LENGTH_LONG).show();
+                    }
+                    dialog.dismiss();
                 }).setNegativeButton(R.string.btn_cancel, null).show();
     }
 
@@ -6788,6 +6812,7 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         GlowIconManager.clear(this);
         GlowTheme.customIcon = false;
         delPref(GlowTheme.KEY_ICON);
+        GlowLauncherIconManager.apply(this, 0);
         updateDrawerIcon();
         if (stAdapter != null) stAdapter.reload();
         Toast.makeText(context, "已恢复默认图标", Toast.LENGTH_SHORT).show();
@@ -6812,6 +6837,9 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
         if (iconView == null) return;
         iconView.bringToFront();
         Bitmap icon = GlowTheme.customIcon ? GlowIconManager.load(this) : null;
+        if (icon == null) {
+            icon = GlowLauncherIconManager.drawerBadge(this, GlowLauncherIconManager.activeIndex(this));
+        }
         if (icon != null) {
             androidx.core.graphics.drawable.RoundedBitmapDrawable drawable =
                     androidx.core.graphics.drawable.RoundedBitmapDrawableFactory.create(getResources(), icon);

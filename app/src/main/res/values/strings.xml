@@ -304,6 +304,10 @@
     <string name="glow_keep_custom">Check to reset timer and scramble fonts, sizes, colors and opacity. Otherwise custom settings take priority. Your media stays saved.</string>
     <string name="glow_custom_icon">✨ Custom icon</string>
     <string name="glow_default_icon">Default icon</string>
+    <string name="glow_launcher_builtin">Switch built-in icon</string>
+    <string name="glow_launcher_cube">Glow Crystal Cube</string>
+    <string name="glow_launcher_switched">Icon switched. Your launcher may take a few seconds to refresh.</string>
+    <string name="glow_launcher_failed">Could not switch the launcher icon on this device.</string>
     <string name="glow_title_preset">✨ Glow anime theme</string>
     <string name="glow_title_formula_font">Formula typeface</string>
     <string name="glow_video_failed">This video cannot be played on this device. Returned to the anime backdrop.</string>
