@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gp_title">Presets</string>
+    <string name="gp_import">Import preset (.zip)</string>
+    <string name="gp_export">Export preset (.zip)</string>
+    <string name="gp_open_hint">Preview a Glow ZIP before applying</string>
+    <string name="gp_save_hint">Save the theme, text styles and sounds</string>
+    <string name="gp_import_help">Choose a ZIP exported by Glow. Check the summary before applying. The preset replaces appearance and sound settings, including defaults. Your solves and sessions stay on this device.</string>
+    <string name="gp_share">Saves the theme, timer and scramble styles, colors, display options and sound settings. Selected attachments include the original background file and the cropped icon. Uncheck private files before sharing. Solves and sessions are excluded.</string>
+    <string name="gp_image">Include background image (up to 32 MiB)</string>
+    <string name="gp_video">Include background video (up to 256 MiB)</string>
+    <string name="gp_icon">Include cropped icon</string>
+    <string name="gp_save">Save ZIP</string>
+    <string name="gp_picker">Use the system file picker on Android 4.4 or later.</string>
+    <string name="gp_reading">Checking the preset and attachments…</string>
+    <string name="gp_writing">Saving the preset…</string>
+    <string name="gp_done">Preset ZIP saved.</string>
+    <string name="gp_applied">Preset applied. Open the timer to see it.</string>
+    <string name="gp_version">This preset uses another format version. Try updating Glow.</string>
+    <string name="gp_large">Preset too large. Limits: ZIP 300 MiB, video 256 MiB, image 32 MiB, icon 4 MiB.</string>
+    <string name="gp_import_error">Import failed. Check the Glow ZIP, its attachments and free space. Your settings are unchanged.</string>
+    <string name="gp_export_error">Export failed. Check file permissions and free space or try again without attachments.</string>
+    <string name="gp_preview">Apply this preset?</string>
+    <string name="gp_no_media">Theme only · hide custom media</string>
+    <string name="gp_hidden"> (hidden)</string>
+    <string name="gp_keep">Keep current</string>
+    <string name="gp_summary">%1$s\n\nTimer: %2$d sp   ·   Scramble: %3$d sp\nSound volume: %4$d%%\nBackground: %5$s\nIcon: %6$s\n\nThis replaces appearance and sound settings. Solves and sessions are kept. Cancel to keep the current preset.</string>
+</resources>

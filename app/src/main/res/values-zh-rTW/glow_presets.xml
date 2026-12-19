@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gp_title">預設</string>
+    <string name="gp_import">匯入預設（.zip）</string>
+    <string name="gp_export">匯出預設（.zip）</string>
+    <string name="gp_open_hint">選擇 Glow 壓縮檔，預覽後套用</string>
+    <string name="gp_save_hint">儲存主題、文字樣式和音效設定</string>
+    <string name="gp_import_help">選擇由 Glow 匯出的 ZIP，確認預覽後再套用。匯入會取代外觀與音效設定，包含跟隨主題的預設值。成績和分組保留在本機。</string>
+    <string name="gp_share">儲存主題、計時器與公式樣式、配色、顯示選項和音效設定。勾選附件會附上背景原始檔、裁切後的圖示。分享前可取消勾選私人素材。成績和分組不隨檔匯出。</string>
+    <string name="gp_image">附上背景原圖（最多 32 MiB）</string>
+    <string name="gp_video">附上背景影片（最多 256 MiB）</string>
+    <string name="gp_icon">附上裁切後的圖示</string>
+    <string name="gp_save">儲存 ZIP</string>
+    <string name="gp_picker">請使用 Android 4.4 或更高版本的系統檔案選擇器。</string>
+    <string name="gp_reading">正在檢查預設和附件…</string>
+    <string name="gp_writing">正在儲存預設…</string>
+    <string name="gp_done">已儲存預設 ZIP。</string>
+    <string name="gp_applied">已套用預設，回到計時頁即可查看。</string>
+    <string name="gp_version">預設格式版本不符，請嘗試更新 Glow。</string>
+    <string name="gp_large">預設超過大小限制：ZIP 300 MiB、影片 256 MiB、圖片 32 MiB、圖示 4 MiB。</string>
+    <string name="gp_import_error">匯入失敗，已保留原設定。請檢查 Glow 壓縮檔、附件及剩餘空間。</string>
+    <string name="gp_export_error">匯出失敗，請檢查檔案權限和剩餘空間，或取消勾選附件後重試。</string>
+    <string name="gp_preview">套用這套預設？</string>
+    <string name="gp_no_media">使用主題，隱藏自選背景</string>
+    <string name="gp_hidden">（已隱藏）</string>
+    <string name="gp_keep">保留目前圖示</string>
+    <string name="gp_summary">%1$s\n\n計時器 %2$d sp　·　公式 %3$d sp\n音效音量：%4$d%%\n背景：%5$s\n圖示：%6$s\n\n套用將取代外觀和音效設定，保留成績與分組。點取消可保留目前預設。</string>
+</resources>
