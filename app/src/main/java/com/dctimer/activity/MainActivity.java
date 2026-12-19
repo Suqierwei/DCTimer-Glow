@@ -1026,14 +1026,12 @@ public class MainActivity extends AppCompatActivity implements NavigationView.On
                 setStatsLabel();
                 break;
             case R.id.nav_about:
-                new AlertDialog.Builder(context).setIcon(R.mipmap.ic_launcher).setTitle(R.string.app_name)
+                new AlertDialog.Builder(context).setIcon(R.mipmap.ic_launcher).setTitle(R.string.about_title)
                         .setMessage(String.format(getString(R.string.about_msg), Utils.getVersionName(context)))
-                        .setPositiveButton(R.string.btn_upgrade, new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialog, int which) {
-                                checkAppUpdate();
-                            }
-                        })
+                        .setPositiveButton(R.string.about_open_source, (dialog, which) ->
+                                openUrl("https://github.com/Suqierwei/DCTimer-Glow"))
+                        .setNeutralButton(R.string.about_open_notice, (dialog, which) ->
+                                openUrl("https://github.com/Suqierwei/DCTimer-Glow/blob/main/NOTICE.md"))
                         .setNegativeButton(R.string.btn_close, null).show();
                 break;
         }

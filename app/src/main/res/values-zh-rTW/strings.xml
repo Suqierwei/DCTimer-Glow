@@ -228,7 +228,10 @@
     <string name="menu_about">關於</string>
     <string name="menu_website">相關網站</string>
     <string name="menu_cubing">Cubing China</string>
-    <string name="about_msg">"版本：%1$s\n基於 DCTimer-Android 開發\n原作者：MeigenChou\n二次開發作者：huizhiLLL\n版權所有 © 2012—2022 MeigenChou\nGPL v3 開源\n開源倉庫地址：https://github.com/huizhiLLL/DCTimer-BLE"</string>
+    <string name="about_msg">"版本：%1$s\n\n【來源與程式碼授權】\nDCTimer Glow 是非官方、非商業的同人衍生版。\n基於 DCTimer-Android-BLE（huizhiLLL）與 DCTimer-Android（MeigenChou）；原 DCTimer-Android 版權所有 © 2012—2022 MeigenChou。\nGlow 原始碼按 GNU GPL v3 發布，保留原始 LICENSE 與上游鳴謝。\nGlow 原始碼倉庫：https://github.com/Suqierwei/DCTimer-Glow\n\n【動漫主題與圖示】\n六套主題插畫與啟動圖示由本專案使用 gpt-image-2.6-sunburst 生成，僅作非商業同人展示。\n初音未來、鏡音鈴/連、巡音流歌等角色及相關權利歸 Crypton Future Media, INC. 及各自權利人所有。\nAI 生成與 GPLv3 均不包含角色 IP 授權；本專案與官方無隸屬或代言關係。\n商業使用、付費分發前須另行取得權利人許可；如權利人提出異議，我們會替換或移除對應素材。\n\n【字型與音效】\nFredoka、站酷快樂體按 SIL OFL 1.1 授權，授權文本隨應用附帶。\nGlow 回饋音效由本專案程式化合成；原版 8 秒/12 秒提醒等素材沿用上游權利歸屬。\n\n【完整聲明與第三方授權】\nhttps://github.com/Suqierwei/DCTimer-Glow/blob/main/NOTICE.md"</string>
+    <string name="about_title">關於 DCTimer Glow</string>
+    <string name="about_open_source">查看原始碼</string>
+    <string name="about_open_notice">完整聲明</string>
     <string name="feedback_title">DCTimer反饋</string>
     <string name="language">cn</string>
     <string name="smart_cube_wait_connect">魔方未連接</string>
