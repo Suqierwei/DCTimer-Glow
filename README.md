@@ -2,6 +2,11 @@
 
 > **DCTimer Glow 声明**：本仓库是 [DCTimer-Android-BLE](https://github.com/huizhiLLL/DCTimer-Android-BLE) 的**非官方非商业同人衍生版**，新增六套动漫主题、配套字体/音效、图标与 ZIP 预设。源码按 **GPLv3** 发布，原始 `LICENSE` 与上游鸣谢保留；「初音未来」「镜音铃」「镜音连」「巡音流歌」等角色 IP 不属于 GPL 授权范围，主题插画/图标为 AI 生成的粉丝向非商业内容，权利归 Crypton Future Media, INC. 及各自权利人所有，本项目与官方无隶属或代言关系。完整声明、字体 OFL 与第三方素材说明见 **[NOTICE.md](NOTICE.md)**；商业使用前须另行取得相关授权。
 
+## 预设合集
+
+- [《魔方与星轨》26 套预设（附编号预览图）](presets/README.md)：01–08 为魔方图标，09–26 为二次元角色图标，含独立竖屏背景、字体配色和内置音效搭配。整包或单套 ZIP 均可下载。
+- 导入：解压整包一次后，在 Glow 的 **设置 → 预设 → 导入预设（.zip）** 中选择带编号的内层 ZIP。
+
 <div align="center">
   <img src=".github/assets/dctimer-logo.png" alt="DCTimer-BLE logo" width="128" height="128" />
 

@@ -2,6 +2,11 @@
 
 > **DCTimer Glow notice**: This is an unofficial, non-commercial fan derivative of [DCTimer-Android-BLE](https://github.com/huizhiLLL/DCTimer-Android-BLE), adding six illustrated themes with matching typography and sounds, an app icon, and ZIP presets. Source code is distributed under **GPLv3** with the original `LICENSE` and upstream credits retained. Vocaloid characters such as Hatsune Miku, Kagamine Rin/Len and Megurine Luka remain the property of Crypton Future Media, INC. and their respective rights holders; the AI-generated fan illustrations and icon are not covered by GPLv3. This project is not affiliated with or endorsed by the rights holders. See **[NOTICE.md](NOTICE.md)** for the full notice, OFL font texts, and third-party material notes. Commercial use requires separate permission.
 
+## Preset collection
+
+- [26 Glow presets with numbered previews](presets/README.md): cube icons for 01–08 and original anime-style icons for 09–26, each paired with its own portrait background, typography palette and built-in sound theme.
+- To import, extract the collection once, then open **Settings → Presets → Import preset (.zip)** and select an inner numbered ZIP.
+
 <div align="center">
   <img src=".github/assets/dctimer-logo.png" alt="DCTimer-BLE logo" width="128" height="128" />
 
