@@ -1,5 +1,7 @@
 <h4 align="right"><strong><a href="README-en.md">English</a></strong> | 简体中文</h4>
 
+> **DCTimer Glow 声明**：本仓库是 [DCTimer-Android-BLE](https://github.com/huizhiLLL/DCTimer-Android-BLE) 的**非官方非商业同人衍生版**，新增六套动漫主题、配套字体/音效、图标与 ZIP 预设。源码按 **GPLv3** 发布，原始 `LICENSE` 与上游鸣谢保留；「初音未来」「镜音铃」「镜音连」「巡音流歌」等角色 IP 不属于 GPL 授权范围，主题插画/图标为 AI 生成的粉丝向非商业内容，权利归 Crypton Future Media, INC. 及各自权利人所有，本项目与官方无隶属或代言关系。完整声明、字体 OFL 与第三方素材说明见 **[NOTICE.md](NOTICE.md)**；商业使用前须另行取得相关授权。
+
 <div align="center">
   <img src=".github/assets/dctimer-logo.png" alt="DCTimer-BLE logo" width="128" height="128" />
 
@@ -95,4 +97,3 @@
 ## License
 
 GPLv3
-

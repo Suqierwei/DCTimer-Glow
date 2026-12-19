@@ -1,5 +1,7 @@
 <h4 align="right">English | <strong><a href="README.md">简体中文</a></strong></h4>
 
+> **DCTimer Glow notice**: This is an unofficial, non-commercial fan derivative of [DCTimer-Android-BLE](https://github.com/huizhiLLL/DCTimer-Android-BLE), adding six illustrated themes with matching typography and sounds, an app icon, and ZIP presets. Source code is distributed under **GPLv3** with the original `LICENSE` and upstream credits retained. Vocaloid characters such as Hatsune Miku, Kagamine Rin/Len and Megurine Luka remain the property of Crypton Future Media, INC. and their respective rights holders; the AI-generated fan illustrations and icon are not covered by GPLv3. This project is not affiliated with or endorsed by the rights holders. See **[NOTICE.md](NOTICE.md)** for the full notice, OFL font texts, and third-party material notes. Commercial use requires separate permission.
+
 <div align="center">
   <img src=".github/assets/dctimer-logo.png" alt="DCTimer-BLE logo" width="128" height="128" />
 
