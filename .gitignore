@@ -46,3 +46,7 @@ website/assets/*.apk
 .codex/
 scripts/
 tmp/
+
+# Python helper caches
+__pycache__/
+*.pyc
