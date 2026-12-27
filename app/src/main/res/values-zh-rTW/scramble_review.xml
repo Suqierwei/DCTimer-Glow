@@ -1,0 +1,14 @@
+<resources>
+    <string name="review_play">播放</string>
+    <string name="review_pause">暫停</string>
+    <string name="review_replay">重播</string>
+    <string name="review_speed">播放速度</string>
+    <string name="review_prev">上一步</string>
+    <string name="review_next">下一步</string>
+    <string name="review_close">關閉預覽</string>
+    <string name="review_mode">切換 2D / 3D</string>
+    <string name="review_reset">重置視角和縮放</string>
+    <string name="review_in">放大</string>
+    <string name="review_out">縮小</string>
+    <string name="review_progress">打亂進度</string>
+</resources>

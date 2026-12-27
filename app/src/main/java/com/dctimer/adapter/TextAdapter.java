@@ -80,7 +80,16 @@ public class TextAdapter extends BaseAdapter {
 		} else holder = (ViewHolder) convertView.getTag();
 		if (mListData != null) holder.textView.setText(mListData.get(position));
 		else holder.textView.setText(mArrayData[position]);
-		if (column == 1) {
+		boolean glass=com.dctimer.activity.ListGlass.on(holder.textView);
+		if(glass)holder.textView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+		if (glass && column==1) {
+            if(position==selectedItem){
+                float dp=mContext.getResources().getDisplayMetrics().density;
+                android.graphics.drawable.GradientDrawable chip=new android.graphics.drawable.GradientDrawable();
+                chip.setColor(0x42478eff);chip.setCornerRadius(19*dp);chip.setStroke(Math.max(1,(int)(.6f*dp)),0x97ffffff);
+                holder.textView.setBackgroundDrawable(chip);
+            }
+        } else if (column == 1) {
 			if (position == selectedItem)
 				holder.textView.setBackgroundColor(mContext.getResources().getColor(R.color.colorGray5));
 			else holder.textView.setBackgroundResource(R.drawable.list_item_bgcolor);

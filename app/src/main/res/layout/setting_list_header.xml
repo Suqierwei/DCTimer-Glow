@@ -13,7 +13,11 @@
 
     <TextView
         android:id="@+id/list_header_title"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
         android:layout_marginRight="15dp"
@@ -24,6 +28,5 @@
         android:textColor="@color/colorAccent"/>
 
 </LinearLayout>
-
 
 

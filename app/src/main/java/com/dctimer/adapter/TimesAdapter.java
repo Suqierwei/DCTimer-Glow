@@ -92,11 +92,11 @@ public class TimesAdapter extends BaseAdapter {
                 holder.textView.setText(R.string.multi_phase_mean);
                 holder.button[0].setText("");
                 holder.button[0].setTag(-1);
-                holder.button[0].setBackgroundResource(R.drawable.item_background);
+                holder.button[0].setBackgroundResource(com.dctimer.activity.ListGlass.on(holder.textView)?android.R.color.transparent:R.drawable.item_background);
                 for (int i=1; i<7; i++) {
                     if (i < column - 1) {
                         holder.button[i].setVisibility(View.VISIBLE);
-                        holder.button[i].setBackgroundResource(R.drawable.item_background);
+                        holder.button[i].setBackgroundResource(com.dctimer.activity.ListGlass.on(holder.textView)?android.R.color.transparent:R.drawable.item_background);
                         holder.button[i].setText(result.getMpMean(i - 1));
                         holder.button[i].setTextColor(dct.getResources().getColor(R.color.colorText));
                     } else holder.button[i].setVisibility(View.GONE);
@@ -117,7 +117,7 @@ public class TimesAdapter extends BaseAdapter {
                 holder.button[0].setTextColor(APP.colors[3]);
             else holder.button[0].setTextColor(dct.getResources().getColor(R.color.colorText));
             if (position == highlight) holder.button[0].setBackgroundColor(dct.getResources().getColor(R.color.colorGray3));
-            else holder.button[0].setBackgroundResource(R.drawable.item_background);
+            else holder.button[0].setBackgroundResource(com.dctimer.activity.ListGlass.on(holder.textView)?android.R.color.transparent:R.drawable.item_background);
             holder.button[0].setTag(position);
             holder.button[0].setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -132,7 +132,7 @@ public class TimesAdapter extends BaseAdapter {
                 if (i < column - 1) {
                     holder.button[i].setVisibility(View.VISIBLE);
                     if (APP.multiPhase > 0) {
-                        holder.button[i].setBackgroundResource(R.drawable.item_background);
+                        holder.button[i].setBackgroundResource(com.dctimer.activity.ListGlass.on(holder.textView)?android.R.color.transparent:R.drawable.item_background);
                         holder.button[i].setText(result.getMulTime(i-1, pos) == 0 ? "-" : StringUtils.timeToString(result.getMulTime(i - 1, pos)));
                         if (pos == result.getMpMinIdx(i - 1)) {
                             holder.button[i].setTextColor(APP.colors[2]);
@@ -140,7 +140,7 @@ public class TimesAdapter extends BaseAdapter {
                             holder.button[i].setTextColor(APP.colors[3]);
                         } else holder.button[i].setTextColor(dct.getResources().getColor(R.color.colorText));
                     } else {
-                        holder.button[i].setBackgroundResource(R.drawable.item_background);
+                        holder.button[i].setBackgroundResource(com.dctimer.activity.ListGlass.on(holder.textView)?android.R.color.transparent:R.drawable.item_background);
                         if (i == 1) {
                             holder.button[i].setText(StringUtils.timeToString(result.getAvg1(pos)));
                             if (result.isAvgBestRecord(0, pos)) holder.button[i].setTextColor(APP.colors[4]);

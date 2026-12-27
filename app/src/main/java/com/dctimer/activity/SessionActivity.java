@@ -70,6 +70,7 @@ public class SessionActivity extends AppCompatActivity {
         CustomToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         toolbar.setBackgroundColor(APP.getBackgroundColor());
+        ListGlass.secondary(findViewById(android.R.id.content),findViewById(R.id.toolbar));
         toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -174,7 +175,7 @@ public class SessionActivity extends AppCompatActivity {
                 View view = factory.inflate(layoutId, null);
                 editText = view.findViewById(R.id.edit_name);
                 editText.setHint(getString(R.string.session) + (sessionManager.getSessionLength() + 1));
-                new AlertDialog.Builder(this).setTitle(R.string.add_session).setView(view)
+                new GlassDialogBuilder(this).setTitle(R.string.add_session).setView(view)
                         .setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialogInterface, int i) {
@@ -189,7 +190,7 @@ public class SessionActivity extends AppCompatActivity {
             case R.id.action_delete:
                 int count = adapter.getCheckedCount();
                 if (count > 0) {
-                    new AlertDialog.Builder(this).setTitle(R.string.delete_items).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
+                    new GlassDialogBuilder(this).setTitle(R.string.delete_items).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialogInterface, int which) {
                             for (int i = sessionManager.getSessionLength() - 1; i > 0; i--) {

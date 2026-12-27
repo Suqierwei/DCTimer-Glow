@@ -161,7 +161,7 @@ public class SessionListAdapter extends RecyclerView.Adapter<SessionListAdapter.
                     editText.setText(sname);
                     editText.setSelection(sname.length());
                 }
-                AlertDialog.Builder builder = new AlertDialog.Builder(parent).setTitle(R.string.session_name).setView(v).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
+                AlertDialog.Builder builder = new com.dctimer.activity.GlassDialogBuilder(parent).setTitle(R.string.session_name).setView(v).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialogInterface, int i) {
                         String sname = editText.getText().toString();
@@ -181,7 +181,7 @@ public class SessionListAdapter extends RecyclerView.Adapter<SessionListAdapter.
                     builder.setNeutralButton(R.string.action_delete, new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialogInterface, int i) {
-                            new AlertDialog.Builder(parent).setTitle(R.string.confirm_delete_session).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
+                            new com.dctimer.activity.GlassDialogBuilder(parent).setTitle(R.string.confirm_delete_session).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(DialogInterface dialogInterface, int i) {
                                     sessionManager.removeSession(position);
@@ -220,11 +220,11 @@ public class SessionListAdapter extends RecyclerView.Adapter<SessionListAdapter.
     }
 
     private void confirmClearSession(final int position) {
-        new AlertDialog.Builder(parent).setTitle(R.string.confirm_clear_session)
+        new com.dctimer.activity.GlassDialogBuilder(parent).setTitle(R.string.confirm_clear_session)
                 .setNegativeButton(R.string.btn_cancel, null)
                 .setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface arg0, int arg1) {
-                        new AlertDialog.Builder(parent).setTitle(R.string.confirm_clear_session_again)
+                        new com.dctimer.activity.GlassDialogBuilder(parent).setTitle(R.string.confirm_clear_session_again)
                                 .setNegativeButton(R.string.btn_cancel, null)
                                 .setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                                     public void onClick(DialogInterface dialog, int which) {

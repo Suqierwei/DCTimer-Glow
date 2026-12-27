@@ -34,4 +34,10 @@
         <item name="android:windowEnterAnimation">@anim/dialog_payview_in</item>
         <item name="android:windowExitAnimation">@anim/dialog_payview_out</item>
     </style>
+    <style name="GlowPopupTheme" parent="ThemeOverlay.AppCompat">
+        <item name="actionOverflowMenuStyle">@style/GlowOverflow</item>
+    </style>
+    <style name="GlowOverflow" parent="Widget.AppCompat.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/glow_overflow_sheet</item>
+    </style>
 </resources>

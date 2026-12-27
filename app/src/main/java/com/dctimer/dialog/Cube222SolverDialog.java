@@ -11,6 +11,7 @@ import android.widget.CheckBox;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 
+import com.dctimer.APP;
 import com.dctimer.R;
 import com.dctimer.activity.MainActivity;
 
@@ -35,7 +36,7 @@ public class Cube222SolverDialog extends DialogFragment {
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         position = getArguments().getInt("position", -1);
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         final View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_222_solver, null);
         RadioGroup rg = view.findViewById(R.id.rgroup);
         RadioButton[] rbs = new RadioButton[3];
@@ -49,7 +50,7 @@ public class Cube222SolverDialog extends DialogFragment {
             chks[i].setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    solverType[4] = getCheck(chks);
+                    solverType[4] = APP.cubeOrientation.faceMaskToColorMask(getCheck(chks));
                     if (getActivity() instanceof MainActivity) {
                         MainActivity dct = (MainActivity) getActivity();
                         dct.setPref("cface", solverType[4]);
@@ -58,7 +59,13 @@ public class Cube222SolverDialog extends DialogFragment {
                 }
             });
         }
-        setCheck(solverType[4], chks);
+        String[] faceLetters = {"D", "U", "L", "R", "F", "B"};
+        String[] colorNames = getActivity().getResources().getStringArray(R.array.orientation_colors);
+        for (int i=0; i<chks.length; i++) {
+            chks[i].setText(getActivity().getString(R.string.orientation_face_label, faceLetters[i],
+                    colorNames[APP.cubeOrientation.colorAtPosition(i)]));
+        }
+        setCheck(APP.cubeOrientation.colorMaskToFaceMask(solverType[4]), chks);
         rg.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(RadioGroup radioGroup, int i) {

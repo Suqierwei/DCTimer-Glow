@@ -212,10 +212,60 @@ public class Scrambler {
         return scramble;
     }
 
+    /** True for NxN cube scrambles whose movement notation depends on the holding orientation. */
+    public boolean isCubeOrientationScramble() {
+        return imageType >= 2 && imageType <= 7 && category != 57;
+    }
+
+    private String orientScramble(String target) {
+        if (target == null || !isCubeOrientationScramble()) return target;
+        return APP.cubeOrientation.transformScramble(target);
+    }
+
+    /** Scramble as it should be displayed/applied in the configured default orientation. */
+    public String getDisplayScramble() {
+        return orientScramble(scramble);
+    }
+
+    private static boolean isStandard333MoveToken(String token) {
+        int length = token.length();
+        if (length < 1 || length > 2) return false;
+        if ("UDLRFB".indexOf(token.charAt(0)) < 0) return false;
+        if (length == 2) {
+            char suffix = token.charAt(1);
+            return suffix == '\'' || suffix == '2';
+        }
+        return true;
+    }
+
+    /**
+     * Facelet state for the 3D scramble preview, in the configured holding orientation.
+     * Returns null when the current scramble cannot be represented by the 3x3 facelet renderer.
+     */
+    public String getDisplayCubeStateFor3D() {
+        if (imageType != 3 || category == 57) return null;
+        String display = getDisplayScramble();
+        if (display == null) return null;
+        String normalized = display.replace('\n', ' ').trim();
+        if (normalized.length() == 0) return null;
+        String[] tokens = normalized.split("\\s+");
+        for (String token : tokens) {
+            if (!isStandard333MoveToken(token)) return null;
+        }
+        try {
+            String state = Tools.fromScramble(normalized);
+            if (state == null || state.length() != 54) return null;
+            return APP.cubeOrientation.transformFaceletColors(state);
+        } catch (RuntimeException | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
     public String getScrambleWithHint(boolean landscape) {
-        if (scramble == null) return "error";
-        if (landscape) return scramble.replace("\n", " ") + hint;
-        return scramble + hint;
+        String display = getDisplayScramble();
+        if (display == null) return "error";
+        if (landscape) return display.replace("\n", " ") + hint;
+        return display + hint;
     }
 
     public String getHint() {
@@ -287,7 +337,7 @@ public class Scrambler {
 
     public String getScrambleWithIndicator(boolean landscape) {
         if (scrambleIdx >= scrambleList.size()) scrambleIdx = scrambleList.size() - 1;
-        String scramble = scrambleList.get(scrambleIdx);
+        String scramble = orientScramble(scrambleList.get(scrambleIdx));
         if (landscape) scramble = scramble.replace("\n", " ");
         if (category > 640 && category < 646) {
             return scrambleIndicator[0][scrambleIdx] + "\n" + scramble;
@@ -313,32 +363,36 @@ public class Scrambler {
         if (idx == 0)
             hint = "";
         else if (is333Scramble()) {
+            String oriented = orientScramble(scramble);
+            int crossMask = APP.cubeOrientation.colorMaskToFaceMask(APP.solverType[1]);
             switch (idx) {
                 case 1:
-                    hint = Cross.solveCross(scramble, APP.solverType[1]);
+                    hint = Cross.solveCross(oriented, crossMask);
                     break;
                 case 2:
-                    hint = Cross.solveXcross(scramble, APP.solverType[1]);
+                    hint = Cross.solveXcross(oriented, crossMask);
                     break;
                 case 3:
-                    hint = EOline.solveEoline(scramble, APP.solverType[1]);
+                    hint = EOline.solveEoline(oriented, crossMask);
                     break;
                 case 4:
-                    hint = Roux.solveRoux1(scramble, APP.solverType[3]);
+                    hint = Roux.solveRoux1(oriented, APP.solverType[3]);
                     break;
                 case 5:
-                    hint = Petrus.solvePetrus(scramble, APP.solverType[2]);
+                    hint = Petrus.solvePetrus(oriented, APP.solverType[2]);
                     break;
                 case 6:
-                    hint = Cross.solveEofc(scramble, APP.solverType[1]);
+                    hint = Cross.solveEofc(oriented, crossMask);
                     break;
             }
         } else if (isSqScramble()) {
             hint = Sq1Shape.solve(idx, scramble);
         } else if (is222Scramble()) {
+            String oriented = orientScramble(scramble);
+            int faceMask = APP.cubeOrientation.colorMaskToFaceMask(APP.solverType[4]);
             if (idx == 1)
-                hint = Cube2Face.solveFace(scramble, APP.solverType[4]);
-            else hint = Cube2Layer.solveFirstLayer(scramble, APP.solverType[4]);
+                hint = Cube2Face.solveFace(oriented, faceMask);
+            else hint = Cube2Layer.solveFirstLayer(oriented, faceMask);
         } else if (isPyrScramble()) {
             hint = PyraminxV.solveV(scramble, idx);
         }
@@ -1523,30 +1577,34 @@ public class Scrambler {
     }
 
     public String solve333(String scramble) {
+        String oriented = orientScramble(scramble);
+        int crossMask = APP.cubeOrientation.colorMaskToFaceMask(APP.solverType[1]);
         switch (APP.solve333) {
             case 1:
-                return Cross.solveCross(scramble, APP.solverType[1]);
+                return Cross.solveCross(oriented, crossMask);
             case 2:
-                return Cross.solveXcross(scramble, APP.solverType[1]);
+                return Cross.solveXcross(oriented, crossMask);
             case 3:
-                return EOline.solveEoline(scramble, APP.solverType[1]);
+                return EOline.solveEoline(oriented, crossMask);
             case 4:
-                return Roux.solveRoux1(scramble, APP.solverType[3]);
+                return Roux.solveRoux1(oriented, APP.solverType[3]);
             case 5:
-                return Petrus.solvePetrus(scramble, APP.solverType[2]);
+                return Petrus.solvePetrus(oriented, APP.solverType[2]);
             case 6:
-                return Cross.solveEofc(scramble, APP.solverType[1]);
+                return Cross.solveEofc(oriented, crossMask);
             default:
                 return "";
         }
     }
 
     public String solve222(String scramble) {
+        String oriented = orientScramble(scramble);
+        int faceMask = APP.cubeOrientation.colorMaskToFaceMask(APP.solverType[4]);
         switch (APP.solve222) {
             case 1:
-                return Cube2Face.solveFace(scramble, APP.solverType[4]);
+                return Cube2Face.solveFace(oriented, faceMask);
             case 2:
-                return Cube2Layer.solveFirstLayer(scramble, APP.solverType[4]);
+                return Cube2Layer.solveFirstLayer(oriented, faceMask);
             default:
                 return "";
         }
@@ -1870,7 +1928,8 @@ public class Scrambler {
                 }
             }
         } else {  //NxNxN
-            drawNNN(imageType, scramble, colors, width, p, c);
+            int[] displayColors = isCubeOrientationScramble() ? APP.cubeOrientation.mapNxNColors(colors) : colors;
+            drawNNN(imageType, orientScramble(scramble), displayColors, width, p, c);
         }
     }
 
@@ -1887,39 +1946,37 @@ public class Scrambler {
         int sp = width / 50;
         int imageWid = 4 * a * b + sp * 3, imageHei = 3 * a * b + sp * 2;
         int stx = (width - imageWid) / 2, sty = (width * 3 / 4 - imageHei) / 2;
-        //int stx = 0, sty = 0;
-        //p.setStyle(Paint.Style.FILL);
-        for (i = 0; i < b; i++)
-            for (j = 0; j < b; j++) {
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(colors[img[d++]]);
-                c.drawRect(stx + sp + (j + b) * a, sty + i * a, stx + sp +(j + 1 + b) * a, sty + (i + 1) * a, p);
-                p.setStyle(Paint.Style.STROKE);
-                p.setColor(Color.BLACK);
-                c.drawRect(stx + sp + (j + b) * a, sty + i * a, stx + sp + (j + 1 + b ) * a, sty + (i + 1) * a, p);
+        Paint tile = new Paint(Paint.ANTI_ALIAS_FLAG);
+        RectF box = new RectF();
+        int side = a * b;
+        float gap = Math.max(0.48f, a * 0.024f);
+        float radius = a * 0.065f;
+        android.graphics.Path cap = new android.graphics.Path();
+        float[] corners = new float[8];
+        for (int face = 0; face < 6; face++) {
+            int col = face == 0 || face == 5 ? 1 : face - 1;
+            int row = face == 0 ? 0 : face == 5 ? 2 : 1;
+            float left = stx + col * (side + sp), top = sty + row * (side + sp);
+            box.set(left, top, left + side, top + side);
+            tile.setColor(0xff263342);
+            c.drawRoundRect(box, radius + gap, radius + gap, tile);
+            for (i = 0; i < b; i++) {
+                for (j = 0; j < b; j++) {
+                    // Middle strip is stored row-major across all four faces.
+                    d = row == 1 ? b*b + (4*i + col)*b + j : (row == 0 ? 0 : 5*b*b) + i*b + j;
+                    float x = left + j*a, y = top + i*a;
+                    box.set(x + gap, y + gap, x + a - gap, y + a - gap);
+                    tile.setColor(colors[img[d]]);
+                    for (int k = 0; k < 4; k++) {
+                        corners[2*k] = corners[2*k+1] = (a - 2*gap)
+                                * com.dctimer.util.CapShape.radius(b, i, j, k);
+                    }
+                    cap.rewind();
+                    cap.addRoundRect(box, corners, android.graphics.Path.Direction.CW);
+                    c.drawPath(cap, tile);
+                }
             }
-        for (i = 0; i < b; i++)
-            for (j = 0; j < b * 4; j++) {
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(colors[img[d++]]);
-                int offset = 0;
-                if (j >= b * 3) offset = sp * 3;
-                else if (j >= b * 2) offset = sp * 2;
-                else if (j >= b) offset = sp;
-                c.drawRect(stx + j * a + offset, sty + sp + (i + b) * a, stx + (j + 1) * a + offset, sty + sp + (i + 1 + b) * a, p);
-                p.setStyle(Paint.Style.STROKE);
-                p.setColor(Color.BLACK);
-                c.drawRect(stx + j * a + offset, sty + sp + (i + b) * a, stx + (j + 1) * a + offset, sty + sp + (i + 1 + b) * a, p);
-            }
-        for (i = 0; i < b; i++)
-            for (j = 0; j < b; j++) {
-                p.setStyle(Paint.Style.FILL);
-                p.setColor(colors[img[d++]]);
-                c.drawRect(stx + sp + (j + b) * a, sty + sp * 2 + (i + 2 * b) * a, stx + sp + (j + 1 + b) * a, sty + sp * 2 + (i + 1 + 2 * b) * a, p);
-                p.setStyle(Paint.Style.STROKE);
-                p.setColor(Color.BLACK);
-                c.drawRect(stx + sp + (j + b) * a, sty + sp * 2 + (i + 2 * b) * a, stx + sp + (j + 1 + b) * a, sty + sp * 2 + (i + 1 + 2 * b) * a, p);
-            }
+        }
     }
 
     private void drawPyra(String scramble, int width, Paint p, Canvas c) {

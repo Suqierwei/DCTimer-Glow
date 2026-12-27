@@ -13,6 +13,7 @@ import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 
+import com.dctimer.APP;
 import com.dctimer.R;
 import com.dctimer.activity.MainActivity;
 import com.dctimer.util.Utils;
@@ -38,7 +39,7 @@ public class Cube333SolverDialog extends DialogFragment {
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         position = getArguments().getInt("position", -1);
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         final View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_333_solver, null);
         RadioGroup rg = view.findViewById(R.id.rgroup);
         RadioButton[] rbs = new RadioButton[7];
@@ -55,7 +56,7 @@ public class Cube333SolverDialog extends DialogFragment {
             chks[i].setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    solverType[1] = getCheck(chks);
+                    solverType[1] = APP.cubeOrientation.faceMaskToColorMask(getCheck(chks));
                     //Log.w("dct", solverType[1]+"");
                     if (getActivity() instanceof MainActivity) {
                         MainActivity dct = (MainActivity) getActivity();
@@ -64,6 +65,12 @@ public class Cube333SolverDialog extends DialogFragment {
                     }
                 }
             });
+        }
+        String[] faceLetters = {"D", "U", "L", "R", "F", "B"};
+        String[] colorNames = getActivity().getResources().getStringArray(R.array.orientation_colors);
+        for (int i=0; i<chks.length; i++) {
+            chks[i].setText(getActivity().getString(R.string.orientation_face_label, faceLetters[i],
+                    colorNames[APP.cubeOrientation.colorAtPosition(i)]));
         }
         final CheckBox[] chkp = new CheckBox[9];
         chkids = new int[] {R.id.chk_ulf, R.id.chk_ulb, R.id.chk_urf, R.id.chk_urb, R.id.chk_dlf, R.id.chk_dlb, R.id.chk_drf, R.id.chk_drb, R.id.chk_petrus_s2};
@@ -98,7 +105,7 @@ public class Cube333SolverDialog extends DialogFragment {
             });
         }
         if (solve333 == 0 || solve333 == 4 || solve333 == 5) llCross.setVisibility(View.GONE);
-        else setCheck(solverType[1], chks);
+        else setCheck(APP.cubeOrientation.colorMaskToFaceMask(solverType[1]), chks);
         if (solve333 != 5) llPetrus.setVisibility(View.GONE);
         else setCheck(solverType[2], chkp);
         if (solve333 == 4)
@@ -134,7 +141,7 @@ public class Cube333SolverDialog extends DialogFragment {
                     llCross.setVisibility(View.GONE);
                 else {
                     llCross.setVisibility(View.VISIBLE);
-                    setCheck(solverType[1], chks);
+                    setCheck(APP.cubeOrientation.colorMaskToFaceMask(solverType[1]), chks);
                 }
                 if (solve333 == 5) {
                     llPetrus.setVisibility(View.VISIBLE);

@@ -23,7 +23,7 @@ public class ImportExportDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_import_export, null);
         radioGroup = view.findViewById(R.id.rgroup);
         buidler.setView(view).setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {

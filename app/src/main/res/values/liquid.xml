@@ -1,0 +1,20 @@
+<resources>
+<string name="studio_title">Layout editor</string>
+<string name="studio_glass">Glass</string>
+<string name="studio_reset">Reset</string>
+<string name="studio_help">Select a component and drag to move it. Use + or − to resize. Drag the timer zone to set its bounds.</string>
+<string name="studio_idle">Finish timing and disconnect the smart cube before editing.</string>
+<string-array name="studio_parts"><item>Digits</item><item>Formula</item><item>Stats</item><item>Cube</item><item>Zone</item></string-array>
+<string name="liquid_title">Liquid Glass</string>
+<string name="liquid_enable">Enable glass</string>
+<string name="liquid_tint">Tint</string>
+<string name="liquid_blur">Blur</string>
+<string name="liquid_lens">Refraction</string>
+<string name="liquid_nav">Navigation</string>
+<string name="liquid_stats">Statistics</string>
+<string name="liquid_selector">Scramble selector</string>
+<string name="liquid_settings">Glass settings</string>
+<string-array name="liquid_modes"><item>Liquid</item><item>Crystal</item><item>Frosted</item><item>Lightweight</item></string-array>
+<string name="liquid_preset">Presets</string>
+<string name="liquid_note">Lightweight mode skips wallpaper sampling. Video uses a translucent finish.</string>
+</resources>

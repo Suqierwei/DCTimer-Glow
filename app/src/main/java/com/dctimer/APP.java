@@ -15,6 +15,7 @@ import com.dctimer.glow.GlowSound;
 import com.dctimer.model.BLEDevice;
 import com.dctimer.model.Result;
 import com.dctimer.model.SmartCubeTraining;
+import com.dctimer.util.CubeOrientation;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
@@ -53,6 +54,7 @@ public class APP extends Application {
     public static boolean monoFont;
     public static boolean promptToSave;
     public static int[] solverType = new int[6];
+    public static CubeOrientation cubeOrientation = CubeOrientation.DEFAULT;
     public static int importType;
     public static int sessionIdx;
     public static int timerSize;
@@ -214,6 +216,8 @@ public class APP extends Application {
         solve222 = sp.getInt("c2fl", 0);//sp.getInt("cube2l", 0);	// 二阶求解
         solvePyr = sp.getInt("pyrv", 0);    //Pyraminx V求解
         solverType[4] = sp.getInt("cface", 1);
+        cubeOrientation = CubeOrientation.of(sp.getInt("orient_bottom", CubeOrientation.YELLOW),
+                sp.getInt("orient_front", CubeOrientation.GREEN));
         megaColorScheme = sp.getInt("minxc", 1);	//五魔配色
         //darkList = sp.getBoolean("dark", false);
         timerFont = sp.getInt("tfont", 3);	// 计时器字体
@@ -278,6 +282,7 @@ public class APP extends Application {
         promptToSave = true; avg1Type = 0; avg2Type = 0;
         avg1len = 5; avg2len = 12; selectSession = false;
         solve333 = 0; solveSq1 = 0; solve222 = 0; solvePyr = 0;
+        cubeOrientation = CubeOrientation.DEFAULT;
         megaColorScheme = 1; timerFont = 3;
         timerSize = 60; useBgcolor = true; opacity = 35;
         picPath = ""; picUri = "";

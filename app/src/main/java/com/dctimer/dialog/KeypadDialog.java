@@ -24,6 +24,7 @@ public class KeypadDialog {
         this.mThemeResId= R.style.DialogTheme;
         this.mDialogLayout =  LayoutInflater.from(mContext).inflate(R.layout.dialog_keypad,null);
         mDialog = new AlertDialog.Builder(mContext, mThemeResId).create();
+        com.dctimer.activity.GlassDialogBuilder.attach(mDialog);
         mDialog.setCancelable(true);
         mDialog.show();
 
@@ -48,6 +49,7 @@ public class KeypadDialog {
 
     public KeypadDialog setAlertDialog() {
         mDialog = new AlertDialog.Builder(mContext, mThemeResId).create();
+        com.dctimer.activity.GlassDialogBuilder.attach(mDialog);
         mDialog.setCancelable(true);//按返回键退出
         mDialog.show();
         return this;

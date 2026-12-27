@@ -41,10 +41,18 @@ public class KeypadView extends RelativeLayout {
         initView();
     }
 
+    private void clearPanels(View v){
+        if(v instanceof android.view.ViewGroup){
+            v.setBackgroundColor(0x00000000);
+            android.view.ViewGroup g=(android.view.ViewGroup)v;
+            for(int i=0;i<g.getChildCount();i++)clearPanels(g.getChildAt(i));
+        } else if(v.getClass()==View.class)v.setBackgroundColor(0x18436388);
+    }
     private void initView() {
         setFocusable(true);
         setFocusableInTouchMode(true);
         mLayout = LayoutInflater.from(context).inflate(R.layout.layout_keypad, null);
+        if(com.dctimer.activity.ListGlass.on(this))clearPanels(mLayout);
         imgClose  = mLayout.findViewById(R.id.iv_close);//关闭
         editText = mLayout.findViewById(R.id.edit_text);
         radioGroup = mLayout.findViewById(R.id.rg_penalty);
@@ -92,7 +100,7 @@ public class KeypadView extends RelativeLayout {
                 }
             });
         }
-        this.addView(mLayout);
+        this.addView(mLayout,new RelativeLayout.LayoutParams(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT));
         post(new Runnable() {
             @Override
             public void run() {

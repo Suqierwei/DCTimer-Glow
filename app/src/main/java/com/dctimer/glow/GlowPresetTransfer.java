@@ -60,7 +60,7 @@ public final class GlowPresetTransfer {
         }
         if (GlowTheme.customIcon) { ic.setText(R.string.gp_icon); ic.setChecked(true); body.addView(ic); }
         ScrollView scroll=new ScrollView(activity); scroll.addView(body);
-        dialog=new AlertDialog.Builder(activity).setTitle(R.string.gp_export).setView(scroll)
+        dialog=new com.dctimer.activity.GlassDialogBuilder(activity).setTitle(R.string.gp_export).setView(scroll)
                 .setNegativeButton(R.string.btn_cancel,null).setPositiveButton(R.string.gp_save,(d,w)->{
                     Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/zip");
                     String stamp=new SimpleDateFormat("yyyyMMdd-HHmmss",Locale.US).format(new Date());
@@ -165,7 +165,7 @@ public final class GlowPresetTransfer {
         String icon=str(p.icon.equals("include")?R.string.glow_custom_icon:p.icon.equals("default")?R.string.glow_default_icon:R.string.gp_keep);
         String summary=activity.getString(R.string.gp_summary,name,p.number("ttsize",set.timerSp),p.number("stsize",set.moveSp),
                 p.number("glow_snd_volume",80),media,icon);
-        dialog=new AlertDialog.Builder(activity).setTitle(R.string.gp_preview).setMessage(summary)
+        dialog=new com.dctimer.activity.GlassDialogBuilder(activity).setTitle(R.string.gp_preview).setMessage(summary)
                 .setNegativeButton(R.string.btn_cancel,null).setPositiveButton(R.string.background_apply,(d,w)->apply(p,dir)).create();
         dialog.setOnDismissListener(d->{ if (pending==dir) { discard(dir); pending=null; } });
         dialog.show();

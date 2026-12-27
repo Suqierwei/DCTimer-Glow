@@ -34,7 +34,7 @@ public class CubeStateDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_cube_state, null);
         tvBattery = view.findViewById(R.id.tv_battery);
         SmartCube currentCube = resolveCube();

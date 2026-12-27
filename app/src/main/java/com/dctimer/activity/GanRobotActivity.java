@@ -396,6 +396,7 @@ public class GanRobotActivity extends AppCompatActivity {
 
     private void applyThemeColors() {
         rootLayout.setBackgroundColor(APP.getBackgroundColor());
+        ListGlass.secondary(findViewById(android.R.id.content),findViewById(R.id.toolbar));
         int gray = Utils.grayScale(APP.getBackgroundColor());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             int visibility = gray > 200 ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0;
@@ -479,7 +480,9 @@ public class GanRobotActivity extends AppCompatActivity {
                 .setView(view)
                 .setNegativeButton(R.string.btn_cancel, null)
                 .setOnDismissListener(dialogInterface -> stopScan())
-                .show();
+                .create();
+        GlassDialogBuilder.attach(scanDialog);
+        scanDialog.show();
         startScan();
     }
 

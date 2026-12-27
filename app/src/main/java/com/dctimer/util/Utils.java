@@ -444,7 +444,7 @@ public class Utils {
                         for (int i = 0; i < num; i++) {
                             handler.sendEmptyMessage(100 + i);
                             scramble.generateScramble(APP.scrambleIdx, false);
-                            String s = (i + 1) + ". " + scramble.getScramble() + "\r\n";
+                            String s = (i + 1) + ". " + scramble.getDisplayScramble() + "\r\n";
                             writer.write(s);
                         }
                         writer.close();
@@ -470,7 +470,7 @@ public class Utils {
                     for (int i = 0; i < num; i++) {
                         handler.sendEmptyMessage(100 + i);
                         scramble.generateScramble(APP.scrambleIdx, false);
-                        writer.write((i + 1) + ". " + scramble.getScramble() + "\r\n");
+                        writer.write((i + 1) + ". " + scramble.getDisplayScramble() + "\r\n");
                     }
                     handler.sendEmptyMessage(7);
                 } catch (IOException e) {

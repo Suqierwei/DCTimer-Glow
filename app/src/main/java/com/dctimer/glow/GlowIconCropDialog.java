@@ -108,6 +108,10 @@ public class GlowIconCropDialog extends Dialog {
         applyButton.setEnabled(false);
         root.addView(buttons);
         setContentView(root);
+        if(com.dctimer.activity.ListGlass.on(root)){
+            root.setBackgroundColor(0x00000000);
+            com.dctimer.activity.GlassDialogBuilder.attach(this);
+        }
         setOnDismissListener(dialog -> {
             if (source != null) {
                 source.recycle();

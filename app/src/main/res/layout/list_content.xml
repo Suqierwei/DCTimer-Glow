@@ -33,7 +33,7 @@
         android:layout_alignParentRight="true"
         android:layout_marginRight="8dp" />
 
-    <SeekBar
+    <com.dctimer.widget.LiquidSeekBar
         android:id="@+id/seek_accessory"
         android:layout_width="160dp"
         android:layout_height="wrap_content"

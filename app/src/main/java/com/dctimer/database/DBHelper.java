@@ -10,6 +10,7 @@ import android.util.Log;
 
 import com.dctimer.APP;
 import com.dctimer.model.Session;
+import com.dctimer.model.SolveFeedback;
 import com.dctimer.util.StringUtils;
 
 import java.util.ArrayList;
@@ -25,7 +26,7 @@ public class DBHelper extends SQLiteOpenHelper {
     public int sessionId;
 
     public DBHelper(Context c) {
-        super(c, DB_NAME, null, 8);
+        super(c, DB_NAME, null, 9);
     }
 
     @Override
@@ -41,6 +42,30 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("create table resultstb(id integer not null, sid integer not null, "
                 + "rest integer not null, resp integer not null, resd integer not null, scr text, time text, note text, "
                 + "p1 integer, p2 integer, p3 integer, p4 integer, p5 integer, p6 integer, moves text, solve_meta text);");
+        installHistory(db);
+    }
+
+    private static void installHistory(SQLiteDatabase db){
+        for(int i=0;i<TBL_NAME.length;i++){
+            for(String sql:SolveHistory.schema(TBL_NAME[i],i))db.execSQL(sql);
+        }
+    }
+
+    private static final String PRIOR_SOLVES=SolveHistory.query(TBL_NAME);
+    public SolveFeedback compareSolve(int event,int time,int penalty){
+        if(time<=0 || penalty==2)return null;
+        long previous=0,best=Long.MAX_VALUE;
+        try(Cursor rows=getReadableDatabase().rawQuery(PRIOR_SOLVES,new String[]{String.valueOf(event)})){
+            while(rows.moveToNext()){
+                if(previous==0)previous=rows.getLong(1);
+                if(!rows.isNull(2))best=Math.min(best,rows.getLong(2));
+                if(!rows.isNull(3))best=Math.min(best,rows.getLong(3));
+            }
+        }catch(android.database.sqlite.SQLiteException ex){
+            Log.w("DCTimer","Comparison unavailable",ex);
+            return null; // Feedback must never block saving a time.
+        }
+        return best==Long.MAX_VALUE?null:SolveFeedback.compare(time,penalty,previous,best,APP.timerAccuracy==1);
     }
 
     public Cursor querySession() {
@@ -222,8 +247,8 @@ public class DBHelper extends SQLiteOpenHelper {
 
     public void deleteResult(int sid, int id) {
         if (db == null) db = getWritableDatabase();
-        if (sid > 15) sid = 15;
-        db.delete(TBL_NAME[sid], "id=?", new String[] {String.valueOf(id)});
+        if(sid>=15)db.delete(TBL_NAME[15],"sid=? AND id=?",new String[]{String.valueOf(sid),String.valueOf(id)});
+        else db.delete(TBL_NAME[sid], "id=?", new String[] {String.valueOf(id)});
     }
 
     public void clearSession(int id) {
@@ -238,8 +263,8 @@ public class DBHelper extends SQLiteOpenHelper {
         ContentValues cv = new ContentValues();
         cv.put("resp", resp);
         cv.put("resd", resd);
-        if (sid >= 15) sid = 15;
-        db.update(TBL_NAME[sid], cv, "id=?", new String[] {String.valueOf(id)});
+        if(sid>=15)db.update(TBL_NAME[15],cv,"sid=? AND id=?",new String[]{String.valueOf(sid),String.valueOf(id)});
+        else db.update(TBL_NAME[sid], cv, "id=?", new String[] {String.valueOf(id)});
     }
 
     private void updateResult(int id, int penalty) {
@@ -290,7 +315,7 @@ public class DBHelper extends SQLiteOpenHelper {
         }
         if (oldVer < 5) {
             db.execSQL("create table sessiontb(id integer not null, name text, type integer, mulp integer, ra integer);");
-            db.execSQL("create table resultstb(id integer not null, sid integer not null, result integer not null, penalty integer not null, scramble text, time text, note text, p1 integer, p2 integer, p3 integer, p4 integer, p5 integer, p6 integer);");
+            db.execSQL("create table resultstb(id integer not null, sid integer not null, rest integer not null, resp integer not null, resd integer not null, scr text, time text, note text, p1 integer, p2 integer, p3 integer, p4 integer, p5 integer, p6 integer);");
         }
         if (oldVer < 6) {
             for (int i = 0; i < TBL_NAME.length; i++) {
@@ -304,6 +329,19 @@ public class DBHelper extends SQLiteOpenHelper {
             for (int i = 0; i < TBL_NAME.length; i++) {
                 db.execSQL("alter table " + TBL_NAME[i] + " add solve_meta text");
             }
+        }
+        if(oldVer<9){
+            // Very old upgrade paths created the shared table with different columns.
+            boolean legacy;
+            try(Cursor columns=db.rawQuery("SELECT * FROM resultstb LIMIT 0",null)){
+                legacy=columns.getColumnIndex("rest")==-1 && columns.getColumnIndex("result")>=0;
+            }
+            if(legacy){
+                db.execSQL("ALTER TABLE resultstb RENAME TO legacy_shared_v8");
+                db.execSQL("CREATE TABLE resultstb(id INTEGER NOT NULL,sid INTEGER NOT NULL,rest INTEGER NOT NULL,resp INTEGER NOT NULL,resd INTEGER NOT NULL,scr TEXT,time TEXT,note TEXT,p1 INTEGER,p2 INTEGER,p3 INTEGER,p4 INTEGER,p5 INTEGER,p6 INTEGER,moves TEXT,solve_meta TEXT)");
+                db.execSQL("INSERT INTO resultstb SELECT id,sid,result,CASE WHEN penalty=1 THEN 1 ELSE 0 END,CASE WHEN penalty IN (-1,2) THEN 0 ELSE 1 END,scramble,time,note,p1,p2,p3,p4,p5,p6,moves,solve_meta FROM legacy_shared_v8");
+            }
+            installHistory(db);
         }
     }
 }

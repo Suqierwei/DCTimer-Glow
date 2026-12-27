@@ -1,0 +1,6 @@
+<resources>
+    <string name="solve_faster">↑ 比上次快 %1$s 秒</string>
+    <string name="solve_slower">↓ 比上次慢 %1$s 秒</string>
+    <string name="solve_tie">与上次持平</string>
+    <string name="solve_record">★ 新 PB！太棒了，纪录又快了 %1$s 秒</string>
+</resources>

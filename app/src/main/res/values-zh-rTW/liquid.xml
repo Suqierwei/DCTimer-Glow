@@ -1,0 +1,20 @@
+<resources>
+<string name="studio_title">版面編輯器</string>
+<string name="studio_glass">玻璃</string>
+<string name="studio_reset">重設</string>
+<string name="studio_help">選擇元件後拖曳位置，用加減調整大小。選取熱區後拖曳設定計時範圍。</string>
+<string name="studio_idle">請在計時結束且未連接智慧魔方時編輯。</string>
+<string-array name="studio_parts"><item>數字</item><item>公式</item><item>統計</item><item>魔方</item><item>熱區</item></string-array>
+<string name="liquid_title">液態玻璃</string>
+<string name="liquid_enable">啟用玻璃效果</string>
+<string name="liquid_tint">底色濃度</string>
+<string name="liquid_blur">模糊半徑</string>
+<string name="liquid_lens">邊緣折射</string>
+<string name="liquid_nav">導覽列</string>
+<string name="liquid_stats">成績統計</string>
+<string name="liquid_selector">打亂選擇器</string>
+<string name="liquid_settings">玻璃參數</string>
+<string-array name="liquid_modes"><item>液態</item><item>水晶</item><item>磨砂</item><item>輕量</item></string-array>
+<string name="liquid_preset">材質預設</string>
+<string name="liquid_note">輕量模式不取樣桌布。影片背景使用半透明高光。</string>
+</resources>

@@ -31,7 +31,7 @@ public class ExportScrambleDialog extends DialogFragment {
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
         scramble = getArguments().getString("scramble", "");
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_export_scramble, null);
         editNumber = view.findViewById(R.id.edit_scrnum);
         editNumber.setText("5");

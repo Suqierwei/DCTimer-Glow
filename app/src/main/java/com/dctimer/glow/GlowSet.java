@@ -1,1 +1,82 @@
-cGFja2FnZSBjb20uZGN0aW1lci5nbG93OwoKLyoqIFRoZW1lIG1ldGFkYXRhLiBJRHMgMOKAkzYgYXJlIHRoZSBvcmlnaW5hbCBHbG93IHNldHMgYW5kIHN0YXkgc3RhYmxlOyBpZHMgN+KAkzQ2IGFyZSB0aGUgY3Jvc3NvdmVyIGNvbGxlY3Rpb24uICovCnB1YmxpYyBmaW5hbCBjbGFzcyBHbG93U2V0IHsKICAgIHB1YmxpYyBmaW5hbCBpbnQgaWQsIHBhcGVyLCBpbmssIGFjY2VudCwgaGlnaGxpZ2h0LCB0aW1lckZhY2UsIHRpbWVyU3AsIG1vdmVGYWNlLCBtb3ZlU3AsIHNraW47CiAgICBwdWJsaWMgZmluYWwgZmxvYXQgdGltZXJUcmFja2luZywgbW92ZVRyYWNraW5nOwoKICAgIHByaXZhdGUgR2xvd1NldChpbnQgbiwgaW50IHBhcGVyLCBpbnQgaW5rLCBpbnQgYWNjZW50LCBpbnQgaGlnaGxpZ2h0LCBpbnQgZm9udCwgaW50IHNpemUsIGludCBtb3ZlcywgaW50IG1vdmVTaXplLCBpbnQgc2tpbiwgZmxvYXQgdGltZXJUcmFja2luZywgZmxvYXQgbW92ZVRyYWNraW5nKSB7CiAgICAgICAgaWQgPSBuOyB0aGlzLnBhcGVyID0gcGFwZXI7IHRoaXMuaW5rID0gaW5rOyB0aGlzLmFjY2VudCA9IGFjY2VudDsgdGhpcy5oaWdobGlnaHQgPSBoaWdobGlnaHQ7CiAgICAgICAgdGltZXJGYWNlID0gZm9udDsgdGltZXJTcCA9IHNpemU7IG1vdmVGYWNlID0gbW92ZXM7IG1vdmVTcCA9IG1vdmVTaXplOyB0aGlzLnNraW4gPSBza2luOwogICAgICAgIHRoaXMudGltZXJUcmFja2luZyA9IHRpbWVyVHJhY2tpbmc7IHRoaXMubW92ZVRyYWNraW5nID0gbW92ZVRyYWNraW5nOwogICAgfQoKICAgIHByaXZhdGUgc3RhdGljIGZpbmFsIEdsb3dTZXRbXSBTRVRTID0gewogICAgICAgIG5ldyBHbG93U2V0KDAsIDB4ZmZmN2Y4ZmEsIDB4ZmYyMjI5MzMsIDB4ZmY0NjVlODAsIDB4ZmY2ZjliZDEsIDMsIDYwLCAyLCAxOCwgMCwgMGYsIDBmKSwKICAgICAgICBuZXcgR2xvd1NldCgxLCAweGZmZmZlZGQzLCAweGZmNDQyNjE5LCAweGZmODA0MDA5LCAweGZmYzc4MzJhLCAxLCA3NCwgMSwgMjAsIDAsIDBmLCAwZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMiwgMHhmZmUxZTZmNiwgMHhmZjFmMjg0YSwgMHhmZjMyNDQ3NywgMHhmZjZiN2ZjNCwgMCwgNjgsIDAsIDE4LCAwLCAwZiwgMGYpLAogICAgICAgIG5ldyBHbG93U2V0KDMsIDB4ZmZmZmU1ZGYsIDB4ZmY1MzIwMmEsIDB4ZmY4ZDI1MzQsIDB4ZmZkODViNmMsIDcsIDcwLCAyLCAyMSwgMCwgMGYsIDBmKSwKICAgICAgICBuZXcgR2xvd1NldCg0LCAweGZmZTJmOGY2LCAweGZmMDUzYzQ1LCAweGZmMDA2NDVlLCAweGZmNDJkNGMyLCA2LCA4MCwgNiwgMjEsIDAsIDBmLCAwZiksCiAgICAgICAgbmV3IEdsb3dTZXQoNSwgMHhmZmMzZWFmYSwgMHhmZjA3MWQzZCwgMHhmZjA5Mzk2NSwgMHhmZjNiOWJkYSwgNSwgODIsIDAsIDE5LCAwLCAwZiwgMGYpLAogICAgICAgIG5ldyBHbG93U2V0KDYsIDB4ZmZmZmU1ZWUsIDB4ZmY0ODEzMmUsIDB4ZmY4YTI0NGIsIDB4ZmZlMDcwOWMsIDEsIDcyLCAxLCAxOSwgMCwgMGYsIDBmKSwKICAgICAgICBuZXcgR2xvd1NldCg3LCAweGZmZmZmMWRlLCAweGZmMzIxNzExLCAweGZmYjQzYTFmLCAweGZmZTJhMjNhLCAxLCA3MiwgMSwgMjAsIDEsIDAuMDEyZiwgMC4wMmYpLAogICAgICAgIG5ldyBHbG93U2V0KDgsIDB4ZmZlOGVmZjgsIDB4ZmYwZTFjMmUsIDB4ZmYzMTVkODksIDB4ZmZlMTc4M2UsIDIsIDcyLCAwLCAxOSwgMiwgMC4wMTZmLCAwLjAyNWYpLAogICAgICAgIG5ldyBHbG93U2V0KDksIDB4ZmZmZGViZjAsIDB4ZmYyYTEwMWIsIDB4ZmZiMjFlNDYsIDB4ZmZmMmE5M2IsIDcsIDc2LCAyLCAyMCwgOSwgMC4wMWYsIDAuMDI1ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMTAsIDB4ZmZmZmYxZjIsIDB4ZmY0MDE4MjYsIDB4ZmZiNDJjNDksIDB4ZmZmMDlhYjEsIDEsIDcwLCAxLCAyMCwgNCwgMC4wMTRmLCAwLjAzZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMTEsIDB4ZmZmZmYyZTYsIDB4ZmYyYjE3MjUsIDB4ZmZiNTI3MzIsIDB4ZmZkY2E0M2IsIDEsIDcyLCAxLCAyMCwgMywgMC4wMThmLCAwLjAyNWYpLAogICAgICAgIG5ldyBHbG93U2V0KDEyLCAweGZmZmZmOGRlLCAweGZmMmIyMjM4LCAweGZmOWI1YjEwLCAweGZmNGQ2NWQ4LCAyLCA3NCwgMCwgMTksIDUsIDAuMDIyZiwgMC4wM2YpLAogICAgICAgIG5ldyBHbG93U2V0KDEzLCAweGZmZTdmYWZmLCAweGZmMGIyYjQ1LCAweGZmMTU3ZGI1LCAweGZmNmNjZGYwLCA2LCA3NiwgMiwgMTksIDEwLCAwLjAxMmYsIDAuMDI1ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMTQsIDB4ZmZmMGY0ZmEsIDB4ZmYxNzI0M2EsIDB4ZmYzZjVmOTIsIDB4ZmZjOTM0NGIsIDUsIDcwLCAwLCAxOCwgNywgMC4wNGYsIDAuMDM1ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMTUsIDB4ZmZmZmYyZjYsIDB4ZmYzYzI0M2EsIDB4ZmY5YTRiNzgsIDB4ZmZlNGFiYzgsIDEsIDY4LCAyLCAyMSwgNCwgMC4wM2YsIDAuMDNmKSwKICAgICAgICBuZXcgR2xvd1NldCgxNiwgMHhmZmZiZWFmNSwgMHhmZjM0MTQyZCwgMHhmZmIzMjIzZiwgMHhmZmU4YjUzOCwgNywgNzYsIDYsIDIwLCA3LCAwLjAxMmYsIDAuMDJmKSwKICAgICAgICBuZXcgR2xvd1NldCgxNywgMHhmZmVmZmJmMSwgMHhmZjE2MzcyNSwgMHhmZjJiOGQ2NywgMHhmZmQ5YjI0YywgNiwgNzAsIDIsIDIwLCA0LCAwLjAyMmYsIDAuMDJmKSwKICAgICAgICBuZXcgR2xvd1NldCgxOCwgMHhmZmZmZjRkZSwgMHhmZjJkMWUxNCwgMHhmZmExNWUxNiwgMHhmZmRkYTgzMywgMSwgNzIsIDEsIDIwLCAzLCAwLjAyNmYsIDAuMDI4ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMTksIDB4ZmZmNGU4ZmYsIDB4ZmYyYTE1NDUsIDB4ZmY2ZjJkYTgsIDB4ZmZjODk0ZjAsIDEsIDc0LCAwLCAyMCwgMywgMC4wMjZmLCAwLjAyOGYpLAogICAgICAgIG5ldyBHbG93U2V0KDIwLCAweGZmZWZmYmU3LCAweGZmMTczNTFjLCAweGZmM2Q4YTNhLCAweGZmZjBjODVhLCA3LCA2OCwgMiwgMjAsIDQsIDAuMDE2ZiwgMC4wMjJmKSwKICAgICAgICBuZXcgR2xvd1NldCgyMSwgMHhmZmVhZjdmZiwgMHhmZjEwMmM0YiwgMHhmZjIzNmJiMiwgMHhmZmQ5Yjc1MCwgMSwgNzIsIDEsIDIwLCA2LCAwLjAyZiwgMC4wMjVmKSwKICAgICAgICBuZXcgR2xvd1NldCgyMiwgMHhmZmZmZWZkOSwgMHhmZjMwMTIwZCwgMHhmZmMzMmIxOCwgMHhmZmY0YjIyNSwgNiwgNzgsIDIsIDIwLCAxMSwgMC4wMDhmLCAwLjAyMmYpLAogICAgICAgIG5ldyBHbG93U2V0KDIzLCAweGZmZWZmOWZmLCAweGZmMTgyZDRhLCAweGZmMmE3OGNiLCAweGZmZTY1YjhhLCA2LCA3NCwgMiwgMjAsIDgsIDAuMDEyZiwgMC4wMmYpLAogICAgICAgIG5ldyBHbG93U2V0KDI0LCAweGZmZjhmMmRlLCAweGZmMWIxYjI2LCAweGZmN2M0YTFhLCAweGZmZDJhYTU1LCAxLCA3MCwgMSwgMjAsIDMsIDAuMDI2ZiwgMC4wM2YpLAogICAgICAgIG5ldyBHbG93U2V0KDI1LCAweGZmZjJmYmVhLCAweGZmMjAzMjI0LCAweGZmM2M4YTU3LCAweGZmZjRhODViLCAxLCA3MCwgMiwgMjAsIDQsIDAuMDIyZiwgMC4wMjVmKSwKICAgICAgICBuZXcgR2xvd1NldCgyNiwgMHhmZmVmZWFmYSwgMHhmZjIxMTQyZSwgMHhmZjZhMmM5MSwgMHhmZmM5M2Q2NSwgMSwgNzQsIDAsIDE5LCAyLCAwLjAzZiwgMC4wM2YpLAogICAgICAgIG5ldyBHbG93U2V0KDI3LCAweGZmZjBlYmZmLCAweGZmMjExYTQyLCAweGZmNWE0M2I1LCAweGZmZDViZDY1LCA1LCA3MCwgMCwgMTgsIDksIDAuMDMyZiwgMC4wMzJmKSwKICAgICAgICBuZXcgR2xvd1NldCgyOCwgMHhmZmVhZjRmYSwgMHhmZjEwMjczNSwgMHhmZjFlNWQ4MiwgMHhmZmUzNWI3NCwgNiwgNzYsIDIsIDIwLCA2LCAwLjAxNWYsIDAuMDIyZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMjksIDB4ZmZmNGVlZWEsIDB4ZmYxYzFhMjQsIDB4ZmZjMDJhMmYsIDB4ZmYyYjdmYmIsIDIsIDcyLCAwLCAxOSwgOSwgMC4wMThmLCAwLjAzZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMzAsIDB4ZmZmMmVjZjgsIDB4ZmYxYTE0MmEsIDB4ZmY1ZTJjODgsIDB4ZmZjNzM2NTgsIDEsIDcyLCAxLCAyMCwgMiwgMC4wM2YsIDAuMDNmKSwKICAgICAgICBuZXcgR2xvd1NldCgzMSwgMHhmZmZmZjBkNSwgMHhmZjJhMTcwZCwgMHhmZmI1NDMxNiwgMHhmZmYyYjMzYiwgNiwgNzcsIDIsIDIwLCAxMSwgMC4wMDlmLCAwLjAyNGYpLAogICAgICAgIG5ldyBHbG93U2V0KDMyLCAweGZmZjBmMWVmLCAweGZmMTQxYTIxLCAweGZmMWM1Yjg2LCAweGZmZDdhODNiLCAyLCA2OCwgMCwgMTksIDUsIDAuMDE2ZiwgMC4wMjVmKSwKICAgICAgICBuZXcgR2xvd1NldCgzMywgMHhmZmVkZjBmNSwgMHhmZjEwMWIyYSwgMHhmZjE3NGU3YSwgMHhmZmI4MmUzMiwgMiwgNzIsIDAsIDE5LCA5LCAwLjAxNWYsIDAuMDI4ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMzQsIDB4ZmZlZmYzZjcsIDB4ZmYxNTI0MzEsIDB4ZmYzYTcxOGMsIDB4ZmZiOWQ4ZTcsIDIsIDcwLCAwLCAxOSwgNiwgMC4wMjJmLCAwLjAyOGYpLAogICAgICAgIG5ldyBHbG93U2V0KDM1LCAweGZmZTllZmY2LCAweGZmMTExYTMyLCAweGZmMmE0ODc4LCAweGZmYjMzNzQ1LCAxLCA3MCwgMSwgMjAsIDYsIDAuMDNmLCAwLjAzZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMzYsIDB4ZmZlZGY4ZmYsIDB4ZmYxNzMwNGMsIDB4ZmYyYjg0Y2EsIDB4ZmZmMDdjYTUsIDYsIDc0LCAyLCAyMCwgOCwgMC4wMTRmLCAwLjAyMmYpLAogICAgICAgIG5ldyBHbG93U2V0KDM3LCAweGZmZjFmNGY1LCAweGZmMTYyNTJiLCAweGZmMjA3YTg4LCAweGZmZDRhMjNhLCAyLCA3NCwgMCwgMTksIDExLCAwLjAxMmYsIDAuMDI4ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoMzgsIDB4ZmZmZmYxZjgsIDB4ZmYzYjFiMzUsIDB4ZmZiMzRhN2EsIDB4ZmZlOGI4NTUsIDEsIDcwLCAxLCAyMCwgNCwgMC4wMjJmLCAwLjAyNmYpLAogICAgICAgIG5ldyBHbG93U2V0KDM5LCAweGZmZWZmOGY2LCAweGZmMTAyZjMyLCAweGZmMjI3ZTgyLCAweGZmZDRhYzRmLCAxLCA3MiwgMSwgMjAsIDMsIDAuMDI2ZiwgMC4wM2YpLAogICAgICAgIG5ldyBHbG93U2V0KDQwLCAweGZmZmZmMmU3LCAweGZmMzMxMzExLCAweGZmYjczNzFlLCAweGZmZjJiMzQwLCAxLCA3NCwgMSwgMjAsIDMsIDAuMDIyZiwgMC4wMjhmKSwKICAgICAgICBuZXcgR2xvd1NldCg0MSwgMHhmZmViZjVmYSwgMHhmZjEyMjkzYSwgMHhmZjJiNzI5MywgMHhmZmIxZGVkYywgMSwgNjgsIDIsIDIwLCA2LCAwLjAzZiwgMC4wMjZmKSwKICAgICAgICBuZXcgR2xvd1NldCg0MiwgMHhmZmZmZWZmMywgMHhmZjM0MTQyMywgMHhmZmI1Mjg0OCwgMHhmZmRkOWU1NSwgMSwgNzIsIDEsIDIwLCA0LCAwLjAyNGYsIDAuMDI4ZiksCiAgICAgICAgbmV3IEdsb3dTZXQoNDMsIDB4ZmZmZmY4ZDksIDB4ZmYyYjIwMTAsIDB4ZmZkOTg2MTAsIDB4ZmZkNjM0MmEsIDYsIDc4LCAyLCAyMCwgMTAsIDAuMDA1ZiwgMC4wMmYpLAogICAgICAgIG5ldyBHbG93U2V0KDQ0LCAweGZmZmZmM2U2LCAweGZmMzYyNDFhLCAweGZmYTk2NjM4LCAweGZmZjBjMDZhLCA2LCA2OCwgMiwgMjEsIDQsIDAuMDEyZiwgMC4wMjRmKSwKICAgICAgICBuZXcgR2xvd1NldCg0NSwgMHhmZmU4ZWRmOCwgMHhmZjEyMWQzYiwgMHhmZjJjNGRhMywgMHhmZmU0YjU0MiwgMiwgNzQsIDAsIDE5LCA1LCAwLjAxOGYsIDAuMDNmKSwKICAgICAgICBuZXcgR2xvd1NldCg0NiwgMHhmZmZmZjBmYSwgMHhmZjM4MjI0YSwgMHhmZmIwNjBjNSwgMHhmZjZlY2ZlOCwgNiwgNzAsIDIsIDIwLCA2LCAwLjAxNmYsIDAuMDI2ZiksCiAgICB9OwoKICAgIHB1YmxpYyBzdGF0aWMgR2xvd1NldCBvZihpbnQgaWQpIHsKICAgICAgICByZXR1cm4gaWQgPj0gMCAmJiBpZCA8IFNFVFMubGVuZ3RoID8gU0VUU1tpZF0gOiBTRVRTW0dsb3dUaGVtZS5QUkVTRVRfTUlLVV07CiAgICB9CgogICAgcHVibGljIHN0YXRpYyBHbG93U2V0IGFjdGl2ZSgpIHsgcmV0dXJuIG9mKEdsb3dUaGVtZS5wcmVzZXQpOyB9CiAgICBwdWJsaWMgU3RyaW5nIGJhbmsoKSB7IHJldHVybiBpZCA9PSAwID8gImdsb3cvIiA6ICJnbG93L3NldCIgKyBpZCArICIvIjsgfQogICAgcHVibGljIFN0cmluZyBhcnQoU3RyaW5nIGtpbmQpIHsgcmV0dXJuICJ0aGVtZXMvIiArIGtpbmQgKyAiXyIgKyBpZCArICIud2VicCI7IH0KCiAgICAvKiogMCBHbG93IG9yaWdpbmFscywgMSDpvpnml48sIDIg5Lic5pa5LCAzIOWOn+elniwgNCDltKnpk4EsIDUg57ud5Yy66Zu2LCA2IOaYjuaXpeaWueiInywgNyDolJrok53moaPmoYgsIDgg6bij5r2uLCA5IOWuneWPr+aipi4gKi8KICAgIHB1YmxpYyBpbnQgZmFtaWx5KCkgewogICAgICAgIGlmIChpZCA8PSA2KSByZXR1cm4gMDsgaWYgKGlkIDw9IDEwKSByZXR1cm4gMTsgaWYgKGlkIDw9IDE2KSByZXR1cm4gMjsgaWYgKGlkIDw9IDIyKSByZXR1cm4gMzsKICAgICAgICBpZiAoaWQgPD0gMjcpIHJldHVybiA0OyBpZiAoaWQgPD0gMzEpIHJldHVybiA1OyBpZiAoaWQgPD0gMzUpIHJldHVybiA2OyBpZiAoaWQgPD0gMzgpIHJldHVybiA3OwogICAgICAgIGlmIChpZCA8PSA0MikgcmV0dXJuIDg7IHJldHVybiA5OwogICAgfQoKICAgIHB1YmxpYyBzdGF0aWMgaW50IGluc2V0KGludCB3aWR0aCwgaW50IGhlaWdodCkgewogICAgICAgIHJldHVybiB3aWR0aCA+IGhlaWdodCA/IE1hdGgucm91bmQoTWF0aC5taW4oLjQ1ZiAqIHdpZHRoLCAuNDdmICogaGVpZ2h0KSkgOiAwOwogICAgfQp9Cg==
+package com.dctimer.glow;
+
+/** Theme metadata. IDs 0–6 are the original Glow sets and stay stable; ids 7–46 are the crossover collection. */
+public final class GlowSet {
+    public final int id, paper, ink, accent, highlight, timerFace, timerSp, moveFace, moveSp, skin;
+    public final float timerTracking, moveTracking;
+
+    private GlowSet(int n, int paper, int ink, int accent, int highlight, int font, int size, int moves, int moveSize, int skin, float timerTracking, float moveTracking) {
+        id = n; this.paper = paper; this.ink = ink; this.accent = accent; this.highlight = highlight;
+        timerFace = font; timerSp = size; moveFace = moves; moveSp = moveSize; this.skin = skin;
+        this.timerTracking = timerTracking; this.moveTracking = moveTracking;
+    }
+
+    private static final GlowSet[] SETS = {
+        new GlowSet(0, 0xfff7f8fa, 0xff222933, 0xff465e80, 0xff6f9bd1, 3, 60, 2, 18, 0, 0f, 0f),
+        new GlowSet(1, 0xffffedd3, 0xff442619, 0xff804009, 0xffc7832a, 1, 74, 1, 20, 0, 0f, 0f),
+        new GlowSet(2, 0xffe1e6f6, 0xff1f284a, 0xff324477, 0xff6b7fc4, 0, 68, 0, 18, 0, 0f, 0f),
+        new GlowSet(3, 0xffffe5df, 0xff53202a, 0xff8d2534, 0xffd85b6c, 7, 70, 2, 21, 0, 0f, 0f),
+        new GlowSet(4, 0xffe2f8f6, 0xff053c45, 0xff00645e, 0xff42d4c2, 6, 80, 6, 21, 0, 0f, 0f),
+        new GlowSet(5, 0xffc3eafa, 0xff071d3d, 0xff093965, 0xff3b9bda, 5, 82, 0, 19, 0, 0f, 0f),
+        new GlowSet(6, 0xffffe5ee, 0xff48132e, 0xff8a244b, 0xffe0709c, 1, 72, 1, 19, 0, 0f, 0f),
+        new GlowSet(7, 0xfffff1de, 0xff321711, 0xffb43a1f, 0xffe2a23a, 1, 72, 1, 20, 1, 0.012f, 0.02f),
+        new GlowSet(8, 0xffe8eff8, 0xff0e1c2e, 0xff315d89, 0xffe1783e, 2, 72, 0, 19, 2, 0.016f, 0.025f),
+        new GlowSet(9, 0xfffdebf0, 0xff2a101b, 0xffb21e46, 0xfff2a93b, 7, 76, 2, 20, 9, 0.01f, 0.025f),
+        new GlowSet(10, 0xfffff1f2, 0xff401826, 0xffb42c49, 0xfff09ab1, 1, 70, 1, 20, 4, 0.014f, 0.03f),
+        new GlowSet(11, 0xfffff2e6, 0xff2b1725, 0xffb52732, 0xffdca43b, 1, 72, 1, 20, 3, 0.018f, 0.025f),
+        new GlowSet(12, 0xfffff8de, 0xff2b2238, 0xff9b5b10, 0xff4d65d8, 2, 74, 0, 19, 5, 0.022f, 0.03f),
+        new GlowSet(13, 0xffe7faff, 0xff0b2b45, 0xff157db5, 0xff6ccdf0, 6, 76, 2, 19, 10, 0.012f, 0.025f),
+        new GlowSet(14, 0xfff0f4fa, 0xff17243a, 0xff3f5f92, 0xffc9344b, 5, 70, 0, 18, 7, 0.04f, 0.035f),
+        new GlowSet(15, 0xfffff2f6, 0xff3c243a, 0xff9a4b78, 0xffe4abc8, 1, 68, 2, 21, 4, 0.03f, 0.03f),
+        new GlowSet(16, 0xfffbeaf5, 0xff34142d, 0xffb3223f, 0xffe8b538, 7, 76, 6, 20, 7, 0.012f, 0.02f),
+        new GlowSet(17, 0xffeffbf1, 0xff163725, 0xff2b8d67, 0xffd9b24c, 6, 70, 2, 20, 4, 0.022f, 0.02f),
+        new GlowSet(18, 0xfffff4de, 0xff2d1e14, 0xffa15e16, 0xffdda833, 1, 72, 1, 20, 3, 0.026f, 0.028f),
+        new GlowSet(19, 0xfff4e8ff, 0xff2a1545, 0xff6f2da8, 0xffc894f0, 1, 74, 0, 20, 3, 0.026f, 0.028f),
+        new GlowSet(20, 0xffeffbe7, 0xff17351c, 0xff3d8a3a, 0xfff0c85a, 7, 68, 2, 20, 4, 0.016f, 0.022f),
+        new GlowSet(21, 0xffeaf7ff, 0xff102c4b, 0xff236bb2, 0xffd9b750, 1, 72, 1, 20, 6, 0.02f, 0.025f),
+        new GlowSet(22, 0xffffefd9, 0xff30120d, 0xffc32b18, 0xfff4b225, 6, 78, 2, 20, 11, 0.008f, 0.022f),
+        new GlowSet(23, 0xffeff9ff, 0xff182d4a, 0xff2a78cb, 0xffe65b8a, 6, 74, 2, 20, 8, 0.012f, 0.02f),
+        new GlowSet(24, 0xfff8f2de, 0xff1b1b26, 0xff7c4a1a, 0xffd2aa55, 1, 70, 1, 20, 3, 0.026f, 0.03f),
+        new GlowSet(25, 0xfff2fbea, 0xff203224, 0xff3c8a57, 0xfff4a85b, 1, 70, 2, 20, 4, 0.022f, 0.025f),
+        new GlowSet(26, 0xffefeafa, 0xff21142e, 0xff6a2c91, 0xffc93d65, 1, 74, 0, 19, 2, 0.03f, 0.03f),
+        new GlowSet(27, 0xfff0ebff, 0xff211a42, 0xff5a43b5, 0xffd5bd65, 5, 70, 0, 18, 9, 0.032f, 0.032f),
+        new GlowSet(28, 0xffeaf4fa, 0xff102735, 0xff1e5d82, 0xffe35b74, 6, 76, 2, 20, 6, 0.015f, 0.022f),
+        new GlowSet(29, 0xfff4eeea, 0xff1c1a24, 0xffc02a2f, 0xff2b7fbb, 2, 72, 0, 19, 9, 0.018f, 0.03f),
+        new GlowSet(30, 0xfff2ecf8, 0xff1a142a, 0xff5e2c88, 0xffc73658, 1, 72, 1, 20, 2, 0.03f, 0.03f),
+        new GlowSet(31, 0xfffff0d5, 0xff2a170d, 0xffb54316, 0xfff2b33b, 6, 77, 2, 20, 11, 0.009f, 0.024f),
+        new GlowSet(32, 0xfff0f1ef, 0xff141a21, 0xff1c5b86, 0xffd7a83b, 2, 68, 0, 19, 5, 0.016f, 0.025f),
+        new GlowSet(33, 0xffedf0f5, 0xff101b2a, 0xff174e7a, 0xffb82e32, 2, 72, 0, 19, 9, 0.015f, 0.028f),
+        new GlowSet(34, 0xffeff3f7, 0xff152431, 0xff3a718c, 0xffb9d8e7, 2, 70, 0, 19, 6, 0.022f, 0.028f),
+        new GlowSet(35, 0xffe9eff6, 0xff111a32, 0xff2a4878, 0xffb33745, 1, 70, 1, 20, 6, 0.03f, 0.03f),
+        new GlowSet(36, 0xffedf8ff, 0xff17304c, 0xff2b84ca, 0xfff07ca5, 6, 74, 2, 20, 8, 0.014f, 0.022f),
+        new GlowSet(37, 0xfff1f4f5, 0xff16252b, 0xff207a88, 0xffd4a23a, 2, 74, 0, 19, 11, 0.012f, 0.028f),
+        new GlowSet(38, 0xfffff1f8, 0xff3b1b35, 0xffb34a7a, 0xffe8b855, 1, 70, 1, 20, 4, 0.022f, 0.026f),
+        new GlowSet(39, 0xffeff8f6, 0xff102f32, 0xff227e82, 0xffd4ac4f, 1, 72, 1, 20, 3, 0.026f, 0.03f),
+        new GlowSet(40, 0xfffff2e7, 0xff331311, 0xffb7371e, 0xfff2b340, 1, 74, 1, 20, 3, 0.022f, 0.028f),
+        new GlowSet(41, 0xffebf5fa, 0xff12293a, 0xff2b7293, 0xffb1dedc, 1, 68, 2, 20, 6, 0.03f, 0.026f),
+        new GlowSet(42, 0xffffeff3, 0xff341423, 0xffb52848, 0xffdd9e55, 1, 72, 1, 20, 4, 0.024f, 0.028f),
+        new GlowSet(43, 0xfffff8d9, 0xff2b2010, 0xffd98610, 0xffd6342a, 6, 78, 2, 20, 10, 0.005f, 0.02f),
+        new GlowSet(44, 0xfffff3e6, 0xff36241a, 0xffa96638, 0xfff0c06a, 6, 68, 2, 21, 4, 0.012f, 0.024f),
+        new GlowSet(45, 0xffe8edf8, 0xff121d3b, 0xff2c4da3, 0xffe4b542, 2, 74, 0, 19, 5, 0.018f, 0.03f),
+        new GlowSet(46, 0xfffff0fa, 0xff38224a, 0xffb060c5, 0xff6ecfe8, 6, 70, 2, 20, 6, 0.016f, 0.026f),
+    };
+
+    public static GlowSet of(int id) {
+        return id >= 0 && id < SETS.length ? SETS[id] : SETS[GlowTheme.PRESET_MIKU];
+    }
+
+    public static GlowSet active() { return of(GlowTheme.preset); }
+    public String bank() { return id == 0 ? "glow/" : "glow/set" + id + "/"; }
+    public String art(String kind) { return "themes/" + kind + "_" + id + ".webp"; }
+
+    /** 0 Glow originals, 1 龙族, 2 东方, 3 原神, 4 崩铁, 5 绝区零, 6 明日方舟, 7 蔚蓝档案, 8 鸣潮, 9 宝可梦. */
+    public int family() {
+        if (id <= 6) return 0; if (id <= 10) return 1; if (id <= 16) return 2; if (id <= 22) return 3;
+        if (id <= 27) return 4; if (id <= 31) return 5; if (id <= 35) return 6; if (id <= 38) return 7;
+        if (id <= 42) return 8; return 9;
+    }
+
+    public static int inset(int width, int height) {
+        return width > height ? Math.round(Math.min(.45f * width, .47f * height)) : 0;
+    }
+}

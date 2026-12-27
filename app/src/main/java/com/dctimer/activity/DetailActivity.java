@@ -73,6 +73,7 @@ public class DetailActivity extends AppCompatActivity {
         CustomToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         toolbar.setBackgroundColor(APP.getBackgroundColor());
+        ListGlass.secondary(findViewById(android.R.id.content),findViewById(R.id.toolbar));
         toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -153,7 +154,7 @@ public class DetailActivity extends AppCompatActivity {
         et2.requestFocus();
         et2.setText(String.format(getString(R.string.default_stats_name), formatter.format(new Date())));
         et2.setSelection(et2.getText().length());
-        new AlertDialog.Builder(DetailActivity.this).setView(view).setTitle(R.string.stat_save)
+        new GlassDialogBuilder(DetailActivity.this).setView(view).setTitle(R.string.stat_save)
                 .setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface di, int i) {
                         requestStatExport(et2.getText().toString());

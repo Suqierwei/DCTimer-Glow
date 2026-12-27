@@ -1,0 +1,3 @@
+Copyright 2025 Kyant. https://github.com/Kyant0/AndroidLiquidGlass
+Shaders.kt: dispersion shader extracted with RoundedRectSDF expanded.
+LiquidBottomTabs.kt and Lens.kt adapted to Java Android Views in GlassTabs and KyantTabs. Apache License 2.0.

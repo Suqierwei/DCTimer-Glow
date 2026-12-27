@@ -115,7 +115,7 @@ public class ResultDialog extends DialogFragment {
         solveMeta = getArguments().getString("solveMeta");
         puzzle = getArguments().getInt("puzzle", 0);
         showSolution = getArguments().getBoolean("showSolution", false);
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         final View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_time, null);
         TextView tvNum = view.findViewById(R.id.tv_num);
         TextView tvTime = view.findViewById(R.id.tv_time);

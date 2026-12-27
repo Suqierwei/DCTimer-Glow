@@ -9,8 +9,11 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PointF;
 import android.graphics.RectF;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.animation.LinearInterpolator;
 
 import androidx.appcompat.widget.AppCompatImageView;
@@ -24,12 +27,15 @@ public class SmartCubeImageView extends AppCompatImageView {
     private static final float DEFAULT_WRAP_WIDTH_DP = 164f;
     private static final float DEFAULT_WRAP_HEIGHT_DP = 180f;
     private static final float FACE_DISTANCE = 1.5f;
-    private static final float CELL_HALF = 0.54f;
-    private static final float STICKER_HALF = 0.42f;
+    private static final float CELL_HALF = 0.506f;
+    private static final float STICKER_HALF = 0.479f;
     private static final float YAW_DEGREES = -38f;
     private static final float PITCH_DEGREES = 27f;
     private static final float CAMERA_DISTANCE = 11.5f;
     private static final float MIN_VISIBLE_NORMAL_Z = 0.05f;
+    private static final float TOUCH_DEGREES_PER_PX = 0.28f;
+    private static final float MAX_VIEW_PITCH_DEGREES = 85f;
+    private static final long DOUBLE_TAP_TIMEOUT_MS = 300L;
     private static final long DEFAULT_ANIMATION_DURATION_MS = 90L;
     private static final Facelet[] FACELETS = buildFacelets();
     private static final Comparator<RenderTile> DEPTH_COMPARATOR = new Comparator<RenderTile>() {
@@ -49,12 +55,42 @@ public class SmartCubeImageView extends AppCompatImageView {
     private final List<RenderTile> renderTiles = new ArrayList<>(54);
 
     private boolean smartCubeMode;
+    private boolean scrambleMode;
+    private float viewYawDegrees = YAW_DEGREES;
+    private float viewPitchDegrees = PITCH_DEGREES;
+    private float lastTouchX;
+    private float lastTouchY;
+    private float tapDownX;
+    private float tapDownY;
+    private long lastTapUpTime;
+    private float lastTapUpX;
+    private float lastTapUpY;
+    private boolean touchMoved;
+    private boolean previewPressed;
+    private final Paint badge = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private int touchSlop;
     private String cubeState;
     private String animationStartState;
     private String animationEndState;
     private int animationMove = -1;
     private float animationProgress;
     private ValueAnimator animator;
+    private ReplayFrame replay;
+
+    /** Only the standalone scramble viewer uses this externally clocked renderer. */
+    public void showReplayFrame(String source, int move, float fraction) {
+        if (replay != null && cubeState == source && replay.move == move && replay.fraction == fraction) return;
+        if (replay == null) {
+            stopAnimator(false);
+            replay = new ReplayFrame();
+            setLayerType(LAYER_TYPE_NONE, null);
+            smartCubeMode = scrambleMode = true;
+        }
+        cubeState = source;
+        replay.move = move;
+        replay.fraction = fraction;
+        invalidate();
+    }
 
     public SmartCubeImageView(Context context) {
         super(context);
@@ -79,6 +115,7 @@ public class SmartCubeImageView extends AppCompatImageView {
         strokePaint.setStrokeCap(Paint.Cap.ROUND);
         shadowPaint.setStyle(Paint.Style.FILL);
         shadowPaint.setColor(0x22000000);
+        touchSlop = ViewConfiguration.get(getContext()).getScaledTouchSlop();
         setLayerType(LAYER_TYPE_SOFTWARE, null);
     }
 
@@ -87,13 +124,51 @@ public class SmartCubeImageView extends AppCompatImageView {
         if (validState == null) {
             stopAnimator(false);
             smartCubeMode = false;
+            scrambleMode = false;
             invalidate();
             return;
         }
         stopAnimator(false);
         smartCubeMode = true;
+        scrambleMode = false;
         cubeState = validState;
         invalidate();
+    }
+
+    /** Shows a scramble state as a rotatable 3D cube. Reuses the current view angle for an unchanged state. */
+    public void showScrambleState(String facelets) {
+        String validState = sanitizeFacelets(facelets);
+        if (validState == null) {
+            stopAnimator(false);
+            smartCubeMode = false;
+            scrambleMode = false;
+            invalidate();
+            return;
+        }
+        boolean sameState = scrambleMode && validState.equals(cubeState);
+        stopAnimator(false);
+        smartCubeMode = true;
+        scrambleMode = true;
+        cubeState = validState;
+        if (!sameState) {
+            resetViewRotationInternal();
+        }
+        invalidate();
+    }
+
+    /** Restores the default 3D view angle. */
+    public void resetViewRotation() {
+        resetViewRotationInternal();
+        invalidate();
+    }
+
+    public boolean isScrambleMode() {
+        return scrambleMode;
+    }
+
+    private void resetViewRotationInternal() {
+        viewYawDegrees = YAW_DEGREES;
+        viewPitchDegrees = PITCH_DEGREES;
     }
 
     public void animateMove(String fromState, String toState, int move) {
@@ -109,6 +184,7 @@ public class SmartCubeImageView extends AppCompatImageView {
         }
         stopAnimator(true);
         smartCubeMode = true;
+        scrambleMode = false;
         cubeState = validToState;
         animationStartState = validFromState;
         animationEndState = validToState;
@@ -132,7 +208,80 @@ public class SmartCubeImageView extends AppCompatImageView {
     public void setImageBitmap(Bitmap bm) {
         stopAnimator(false);
         smartCubeMode = false;
+        scrambleMode = false;
         super.setImageBitmap(bm);
+    }
+
+    @Override
+    public boolean onTouchEvent(MotionEvent event) {
+        if (!smartCubeMode) {
+            return super.onTouchEvent(event);
+        }
+        switch (event.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                previewPressed = true;
+                invalidate();
+                lastTouchX = event.getX();
+                lastTouchY = event.getY();
+                tapDownX = lastTouchX;
+                tapDownY = lastTouchY;
+                touchMoved = false;
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                return true;
+            case MotionEvent.ACTION_MOVE:
+                float x = event.getX();
+                float y = event.getY();
+                float dx = x - lastTouchX;
+                float dy = y - lastTouchY;
+                if (!touchMoved
+                        && (Math.abs(x - tapDownX) > touchSlop || Math.abs(y - tapDownY) > touchSlop)) {
+                    touchMoved = true;
+                }
+                lastTouchX = x;
+                lastTouchY = y;
+                viewYawDegrees += dx * TOUCH_DEGREES_PER_PX;
+                viewPitchDegrees = clamp(viewPitchDegrees + dy * TOUCH_DEGREES_PER_PX,
+                        -MAX_VIEW_PITCH_DEGREES, MAX_VIEW_PITCH_DEGREES);
+                if (viewYawDegrees > 180f) {
+                    viewYawDegrees -= 360f;
+                } else if (viewYawDegrees < -180f) {
+                    viewYawDegrees += 360f;
+                }
+                invalidate();
+                return true;
+            case MotionEvent.ACTION_UP:
+                previewPressed = false;
+                invalidate();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+                if (!touchMoved) {
+                    long now = event.getEventTime();
+                    if (now - lastTapUpTime <= DOUBLE_TAP_TIMEOUT_MS
+                            && Math.abs(event.getX() - lastTapUpX) <= touchSlop
+                            && Math.abs(event.getY() - lastTapUpY) <= touchSlop) {
+                        resetViewRotation();
+                        lastTapUpTime = 0L;
+                    } else {
+                        lastTapUpTime = now;
+                        lastTapUpX = event.getX();
+                        lastTapUpY = event.getY();
+                        performClick();
+                    }
+                }
+                return true;
+            case MotionEvent.ACTION_CANCEL:
+                previewPressed = false;
+                invalidate();
+                if (getParent() != null) {
+                    getParent().requestDisallowInterceptTouchEvent(false);
+                }
+                return true;
+            default:
+                return true;
+        }
     }
 
     @Override
@@ -162,6 +311,10 @@ public class SmartCubeImageView extends AppCompatImageView {
         if (TextUtils.isEmpty(renderState)) {
             return;
         }
+        if (replay != null) {
+            replay.draw(canvas);
+            return;
+        }
         RenderBatch renderBatch = buildRenderBatch(renderState);
         if (renderBatch.tiles.isEmpty()) {
             return;
@@ -177,7 +330,7 @@ public class SmartCubeImageView extends AppCompatImageView {
         float scale = Math.min(width * 0.92f / cubeWidth, height * 0.88f / (cubeHeight + shadowExtra));
         float offsetX = getPaddingLeft() + (width - cubeWidth * scale) / 2f - renderBatch.bounds.left * scale;
         float offsetY = getPaddingTop() + (height - (cubeHeight + shadowExtra) * scale) / 2f - renderBatch.bounds.top * scale;
-        float strokeWidth = Math.max(getResources().getDisplayMetrics().density * 1.2f, scale * 0.045f);
+        float strokeWidth = Math.max(0.65f, scale * 0.014f);
         strokePaint.setStrokeWidth(strokeWidth);
 
         drawShadow(canvas, scale, offsetX, offsetY, cubeWidth, cubeHeight);
@@ -189,8 +342,88 @@ public class SmartCubeImageView extends AppCompatImageView {
         } else {
             drawRenderBatch(canvas, renderBatch, scale, offsetX, offsetY, 255);
         }
+        if (scrambleMode && previewPressed) {
+            float d = getResources().getDisplayMetrics().density;
+            badge.setTextSize(11f * d);
+            badge.setTextAlign(Paint.Align.CENTER);
+            String label = Math.round(viewYawDegrees) + "° / " + Math.round(viewPitchDegrees) + "°";
+            float w = badge.measureText(label) + 14f * d;
+            badge.setColor(0xd900796a);
+            canvas.drawRoundRect(new RectF(2*d, 2*d, 2*d+w, 20*d), 9*d, 9*d, badge);
+            badge.setColor(Color.WHITE);
+            canvas.drawText(label, 2*d+w/2, 15*d, badge);
+        }
         if (animationStartState != null && animationProgress >= 1f) {
             stopAnimator(true);
+        }
+    }
+
+    /** Two convex slabs separated by a plane. Draw the one opposite the camera first,
+     * sealing its exposed cut. Sorting stickers by center depth breaks at 45 degrees. */
+    private final class ReplayFrame {
+        final PointF[] quad = {new PointF(), new PointF(), new PointF(), new PointF()};
+        int move;
+        float fraction, scale, cx, cy;
+
+        void draw(Canvas c) {
+            scale = Math.min(getWidth(), getHeight()) / 5.36f;
+            cx = getWidth() * .5f;
+            cy = getHeight() * .49f;
+            strokePaint.setStrokeWidth(Math.max(.65f, scale * .014f));
+            bounds.set(-2.2f, -2.2f, 2.2f, 2.18f);
+            drawShadow(c, scale, cx, cy, 4.4f, 4.4f);
+            if (move < 0 || fraction == 0) {
+                slab(c, null, false, 0, false);
+                return;
+            }
+            MoveSpec spec = MoveSpec.fromMove(move);
+            Vec3 outward = FACELETS[move / 3 * 9 + 4].normal;
+            boolean near = applyViewRotation(outward).z * CAMERA_DISTANCE > .5f;
+            float angle = spec.angleDegrees * fraction;
+            slab(c, spec, !near, angle, true);
+            slab(c, spec, near, angle, false);
+        }
+
+        void slab(Canvas c, MoveSpec spec, boolean moving, float angle, boolean cap) {
+            if (cap) {
+                Facelet face = FACELETS[move / 3 * 9 + 4];
+                Transform cut = buildTransform(face, moving ? spec : null, angle);
+                basePaint.setColor(0xff16202c);
+                polygon(c, cut.normal.scale(.5f), cut.u, cut.v, 1.5f, basePaint, -1);
+            }
+            for (int f = 0; f < 6; f++) {
+                // Transform the basis once per face rather than once per sticker.
+                Facelet face = FACELETS[f * 9 + 4];
+                Vec3 n = basis(face.normal, spec, moving, angle);
+                if (n.z * CAMERA_DISTANCE <= FACE_DISTANCE) continue;
+                Vec3 u = basis(face.u, spec, moving, angle);
+                Vec3 v = basis(face.v, spec, moving, angle);
+                basePaint.setColor(shadeBase(n));
+                strokePaint.setColor(0x55ffffff);
+                for (int cell = 0; cell < 9; cell++) {
+                    int i = 9 * f + cell;
+                    if (spec != null && spec.belongsToLayer(FACELETS[i].center) != moving) continue;
+                    Vec3 p = n.scale(FACE_DISTANCE).add(u.scale(cell % 3 - 1)).add(v.scale(cell / 3 - 1));
+                    polygon(c, p, u, v, CELL_HALF, basePaint, -1);
+                    stickerPaint.setColor(shadeSticker(faceColor(cubeState.charAt(i)), n));
+                    polygon(c, p, u, v, STICKER_HALF, stickerPaint, cell);
+                    c.drawPath(path, strokePaint);
+                }
+            }
+        }
+
+        Vec3 basis(Vec3 vector, MoveSpec spec, boolean moving, float angle) {
+            return applyViewRotation(moving ? rotateAroundAxis(vector, spec.axis, angle) : vector);
+        }
+
+        void polygon(Canvas c, Vec3 p, Vec3 u, Vec3 v, float half, Paint paint, int cell) {
+            for (int i = 0; i < 4; i++) {
+                float a = i == 1 || i == 2 ? half : -half;
+                float b = i < 2 ? -half : half;
+                float k = CAMERA_DISTANCE / (CAMERA_DISTANCE - p.z - a*u.z - b*v.z);
+                quad[i].set((p.x + a*u.x + b*v.x)*k, -(p.y + a*u.y + b*v.y)*k);
+            }
+            drawPolygon(c, quad, scale, cx, cy, paint, cell);
         }
     }
 
@@ -211,7 +444,7 @@ public class SmartCubeImageView extends AppCompatImageView {
             updateBounds(sticker);
             int stickerColor = shadeSticker(faceColor(renderState.charAt(i)), transform.normal);
             int baseColor = shadeBase(transform.normal);
-            renderTiles.add(new RenderTile(base, sticker, transform.center.z, baseColor, stickerColor));
+            renderTiles.add(new RenderTile(base, sticker, transform.center.z, baseColor, stickerColor, i % 9));
         }
         Collections.sort(renderTiles, DEPTH_COMPARATOR);
         batch.tiles.addAll(renderTiles);
@@ -223,11 +456,11 @@ public class SmartCubeImageView extends AppCompatImageView {
         for (int i = 0; i < batch.tiles.size(); i++) {
             RenderTile tile = batch.tiles.get(i);
             basePaint.setColor(applyAlpha(tile.baseColor, alpha));
-            drawPolygon(canvas, tile.base, scale, offsetX, offsetY, basePaint, false);
+            drawPolygon(canvas, tile.base, scale, offsetX, offsetY, basePaint, -1);
             stickerPaint.setColor(applyAlpha(tile.stickerColor, alpha));
-            drawPolygon(canvas, tile.sticker, scale, offsetX, offsetY, stickerPaint, false);
-            strokePaint.setColor(applyAlpha(0xee080808, alpha));
-            drawPolygon(canvas, tile.sticker, scale, offsetX, offsetY, strokePaint, true);
+            drawPolygon(canvas, tile.sticker, scale, offsetX, offsetY, stickerPaint, tile.cell);
+            strokePaint.setColor(applyAlpha(0x55ffffff, alpha));
+            canvas.drawPath(path, strokePaint);
         }
     }
 
@@ -236,24 +469,35 @@ public class SmartCubeImageView extends AppCompatImageView {
         float bottom = (bounds.bottom * scale) + offsetY;
         float shadowWidth = cubeWidth * scale * 0.54f;
         float shadowHeight = cubeHeight * scale * 0.12f;
-        canvas.drawOval(centerX - shadowWidth / 2f, bottom - shadowHeight * 0.45f,
-                centerX + shadowWidth / 2f, bottom + shadowHeight * 0.55f, shadowPaint);
+        canvas.save();
+        canvas.translate(centerX, bottom + shadowHeight * 0.16f);
+        canvas.scale(shadowWidth, shadowHeight);
+        shadowPaint.setColor(0x07122638);
+        for (int i = 8; i > 0; i--) {
+            float r = 0.12f + i * 0.07f;
+            canvas.drawCircle(0, 0, r, shadowPaint);
+        }
+        canvas.restore();
     }
 
-    private void drawPolygon(Canvas canvas, PointF[] points, float scale, float offsetX, float offsetY, Paint paint, boolean strokeOnly) {
+    private void drawPolygon(Canvas canvas, PointF[] points, float scale, float offsetX, float offsetY, Paint paint, int cell) {
         if (points.length == 0) {
             return;
         }
         path.reset();
-        path.moveTo(points[0].x * scale + offsetX, points[0].y * scale + offsetY);
-        for (int i = 1; i < points.length; i++) {
-            path.lineTo(points[i].x * scale + offsetX, points[i].y * scale + offsetY);
+        for (int i = 0; i < points.length; i++) {
+            PointF prev = points[(i + points.length - 1) % points.length];
+            float radius = cell < 0 ? 0.05f : com.dctimer.util.CapShape.radius(3, cell / 3, cell % 3, i);
+            PointF cur = points[i], next = points[(i + 1) % points.length];
+            float x = cur.x * scale + offsetX, y = cur.y * scale + offsetY;
+            float ax = x + (prev.x - cur.x) * radius * scale;
+            float ay = y + (prev.y - cur.y) * radius * scale;
+            if (i == 0) path.moveTo(ax, ay); else path.lineTo(ax, ay);
+            path.quadTo(x, y, x + (next.x - cur.x) * radius * scale,
+                    y + (next.y - cur.y) * radius * scale);
         }
         path.close();
         canvas.drawPath(path, paint);
-        if (strokeOnly) {
-            return;
-        }
     }
 
     private void updateBounds(PointF[] points) {
@@ -298,8 +542,8 @@ public class SmartCubeImageView extends AppCompatImageView {
     }
 
     private Vec3 applyViewRotation(Vec3 point) {
-        Vec3 rotated = rotateAroundAxis(point, 1, YAW_DEGREES);
-        return rotateAroundAxis(rotated, 0, PITCH_DEGREES);
+        Vec3 rotated = rotateAroundAxis(point, 1, viewYawDegrees);
+        return rotateAroundAxis(rotated, 0, viewPitchDegrees);
     }
 
     private Vec3 rotateAroundAxis(Vec3 point, int axis, float angleDegrees) {
@@ -317,7 +561,7 @@ public class SmartCubeImageView extends AppCompatImageView {
     }
 
     private int shadeSticker(int color, Vec3 normal) {
-        float light = clamp(0.76f + normal.z * 0.16f + Math.max(0f, normal.y) * 0.08f, 0.62f, 1.08f);
+        float light = clamp(0.84f + normal.z * 0.12f + Math.max(0f, normal.y) * 0.13f, 0.80f, 1.04f);
         int shaded = multiplyColor(color, light);
         if (normal.y > 0.5f) {
             shaded = blend(shaded, Color.WHITE, 0.06f);
@@ -327,7 +571,7 @@ public class SmartCubeImageView extends AppCompatImageView {
 
     private int shadeBase(Vec3 normal) {
         float light = clamp(0.35f + normal.z * 0.08f + Math.max(0f, normal.y) * 0.04f, 0.24f, 0.52f);
-        return multiplyColor(0xff101010, light);
+        return multiplyColor(0xff243040, light);
     }
 
     private int multiplyColor(int color, float factor) {
@@ -356,7 +600,7 @@ public class SmartCubeImageView extends AppCompatImageView {
         return Math.max(min, Math.min(max, value));
     }
 
-    private int faceColor(char face) {
+    public static int faceColor(char face) {
         switch (face) {
             case 'U':
                 return 0xfffbfbfb;
@@ -445,7 +689,10 @@ public class SmartCubeImageView extends AppCompatImageView {
         final int baseColor;
         final int stickerColor;
 
-        RenderTile(PointF[] base, PointF[] sticker, float depth, int baseColor, int stickerColor) {
+        final int cell;
+
+        RenderTile(PointF[] base, PointF[] sticker, float depth, int baseColor, int stickerColor, int cell) {
+            this.cell = cell;
             this.base = base;
             this.sticker = sticker;
             this.depth = depth;
@@ -504,7 +751,8 @@ public class SmartCubeImageView extends AppCompatImageView {
     private static class MoveSpec {
         private static final int[] FACE_AXIS = {1, 0, 2, 1, 0, 2};
         private static final int[] FACE_LAYER = {1, 1, 1, -1, -1, -1};
-        private static final int[] FACE_SIGN = {1, -1, -1, -1, 1, 1};
+        // Clockwise as viewed from outside: negative around the outward normal.
+        private static final int[] FACE_SIGN = {-1, -1, -1, 1, 1, 1};
 
         final int axis;
         final int layer;

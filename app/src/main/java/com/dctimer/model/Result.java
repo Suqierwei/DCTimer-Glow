@@ -254,13 +254,18 @@ public class Result {
         return updated;
     }
 
-    public int insert(int time, int penalty, String scramble, boolean mp, SmartCube cube) {
+    public SolveFeedback compareSolve(int event,int time,int penalty){
+        return db.compareSolve(event,time,penalty);
+    }
+
+    public int insert(int time, int penalty, String scramble, boolean mp, SmartCube cube, int event) {
         addResult(time, penalty, mp);
         int d = 1;
         if (penalty == 2) penalty = d = 0;
         ContentValues cv = new ContentValues();
         //cv.put("id", ++lastId);
         cv.put("rest", time);
+        cv.put("event_id",event);
         cv.put("resp", penalty);
         cv.put("resd", d);
         cv.put("scr", scramble);
@@ -278,6 +283,7 @@ public class Result {
             for (int i = 0; i < 6; i++)
                 cv.put("p" + (i + 1), multiPhase[i][length - 1]);
         int id = db.addResult(sessionId, cv);
+        if(id<0){length--;return id;}
         pendingReconstructions.remove(sessionId+":"+id);
         mod = true;
         return id;

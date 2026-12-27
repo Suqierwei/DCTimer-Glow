@@ -63,6 +63,7 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     public static final int ST_SOLVE_SQ1 = 33;
     public static final int ST_SOLVE_222 = 34;
     public static final int ST_SOLVE_PYR = 35;
+    public static final int ST_DEFAULT_ORIENTATION = 36;
     public static final int ST_SCHEME_NNN = 37;
     public static final int ST_SCHEME_PYR = 38;
     public static final int ST_SCHEME_SQ1 = 39;
@@ -121,6 +122,12 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         TextView detailView;
         SeekBar seekAccessory;
         Switch checkAccessory;
+        boolean writingSwitch;
+        int boundSwitchId=Integer.MIN_VALUE;
+        final android.graphics.drawable.Drawable originalTrack,originalThumb;
+        final int originalMinWidth;
+        final boolean originalShowText,originalSplit;
+        final android.content.res.ColorStateList originalTrackTint,originalThumbTint;
         TextView infoView;
         View divider;
 
@@ -133,6 +140,14 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             detailView = view.findViewById(R.id.list_detail);
             seekAccessory = view.findViewById(R.id.seek_accessory);
             checkAccessory = view.findViewById(R.id.check_accessory);
+            boolean modern=android.os.Build.VERSION.SDK_INT>=21;
+            originalTrack=modern?checkAccessory.getTrackDrawable():null;
+            originalThumb=modern?checkAccessory.getThumbDrawable():null;
+            originalMinWidth=modern?checkAccessory.getSwitchMinWidth():0;
+            originalShowText=modern && checkAccessory.getShowText();
+            originalSplit=modern && checkAccessory.getSplitTrack();
+            originalTrackTint=android.os.Build.VERSION.SDK_INT>=23?checkAccessory.getTrackTintList():null;
+            originalThumbTint=android.os.Build.VERSION.SDK_INT>=23?checkAccessory.getThumbTintList():null;
             infoView = view.findViewById(R.id.list_info);
             divider = view.findViewById(R.id.divider);
         }
@@ -165,8 +180,16 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     public void reload() {
+        reloadSlider(-1);
+    }
+
+    public void reloadSlider(int changed) {
         for (int i = 0; i < cells.size(); i++) {
             Map<String, Object> map = cells.get(i);
+            int id=getSettingId(map);
+            boolean linked=(changed==ST_SCR_FONT || changed==ST_GLOW_FORMULA_SIZE)
+                    && (id==ST_SCR_FONT || id==ST_GLOW_FORMULA_SIZE);
+            if(changed!=-1 && id!=changed && !linked)continue;
             switch (getSettingId(map)) {
                 case ST_WCA: //wca
                     map.put("detail", wca);
@@ -270,6 +293,12 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 case ST_SOLVE_222:    //二阶求解
                     map.put("detail", itemStr[6][solve222]);
                     break;
+                case ST_DEFAULT_ORIENTATION:    //默认朝向
+                    String[] orientationColors = dct.getResources().getStringArray(R.array.orientation_colors);
+                    map.put("detail", dct.getString(R.string.orientation_summary,
+                            orientationColors[cubeOrientation.getBottomColor()],
+                            orientationColors[cubeOrientation.getFrontColor()]));
+                    break;
                 case ST_MEGA_SCHEME:    //五魔配色
                     map.put("detail", itemStr[7][megaColorScheme]);
                     break;
@@ -369,8 +398,9 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     map.put("value", GlowSound.volume);
                     break;
             }
+            if(changed!=-1)notifyItemChanged(i,"slider");
         }
-        notifyDataSetChanged();
+        if(changed==-1)notifyDataSetChanged();
     }
 
     @Override
@@ -399,13 +429,14 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     dct.setPref(getSettingId(cells.get(pos)));
                 }
             });
-            holder.checkAccessory.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    int pos = holder.getAdapterPosition();
-                    if (pos == RecyclerView.NO_POSITION) return;
-                    dct.setPref(getSettingId(cells.get(pos)));
-                }
+            // Switch.performClick and Switch.stopDrag both change checked state; commit once.
+            holder.checkAccessory.setOnCheckedChangeListener((button,checked)->{
+                if(holder.writingSwitch)return;
+                int pos=holder.getAdapterPosition();
+                if(pos==RecyclerView.NO_POSITION || pos>=cells.size())return;
+                Map<String,Object> cell=cells.get(pos);
+                if(!Integer.valueOf(1).equals(cell.get("type")))return;
+                dct.setPref(getSettingId(cell));
             });
             holder.seekAccessory.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override
@@ -415,6 +446,7 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     if (pos == RecyclerView.NO_POSITION) return;
                     Map<String, Object> map = cells.get(pos);
                     int settingId = getSettingId(map);
+                    map.put("value",i);
                     //Log.w("seek", pos+"/"+i);
                     switch (settingId) {
                         case ST_START_DELAY: //启动延时
@@ -511,6 +543,7 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (holder instanceof Header) {
             Header hh = (Header) holder;
             hh.tvHead.setText(headers.get(position));
+            com.dctimer.activity.ListGlass.header(hh.tvHead);
             if (position == 0) {
                 if (hh.view == null) Log.e("dct", "view为Null0");
                 else hh.view.setVisibility(View.GONE);
@@ -526,9 +559,13 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             String title = (String) map.get("title");
             //vh.layoutCell.setOnClickListener(null);
             vh.textView.setText(title);
+            vh.checkAccessory.setContentDescription(title);
+            vh.seekAccessory.setContentDescription(title);
             int type = (int) map.get("type");
+            if(type!=1)vh.boundSwitchId=Integer.MIN_VALUE;
+            if(!com.dctimer.activity.ListGlass.on(vh.layoutCell))
+                vh.layoutCell.setBackgroundResource(type==0 || type==1?R.drawable.item_background:R.color.colorBackground);
             if (type == 0) {
-                vh.layoutCell.setBackgroundResource(R.drawable.item_background);
                 vh.checkAccessory.setVisibility(View.GONE);
                 vh.seekAccessory.setVisibility(View.GONE);
                 String detail = (String) map.get("detail");
@@ -538,9 +575,24 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     vh.detailView.setText(detail);
                 }
             } else if (type == 1) {
-                vh.layoutCell.setBackgroundResource(R.drawable.item_background);
                 vh.checkAccessory.setVisibility(View.VISIBLE);
-                vh.checkAccessory.setChecked((boolean) map.get("detail"));
+                vh.writingSwitch=true;
+                try{
+                    Switch sw=vh.checkAccessory;
+                    if(android.os.Build.VERSION.SDK_INT>=21 && !com.dctimer.activity.ListGlass.on(sw)
+                            && sw.getThumbDrawable() instanceof com.dctimer.activity.RailLens){
+                        ((com.dctimer.activity.RailLens)sw.getThumbDrawable()).release();
+                        sw.setTrackDrawable(vh.originalTrack);sw.setThumbDrawable(vh.originalThumb);
+                        sw.setSwitchMinWidth(vh.originalMinWidth);sw.setShowText(vh.originalShowText);sw.setSplitTrack(vh.originalSplit);
+                        if(android.os.Build.VERSION.SDK_INT>=23){sw.setTrackTintList(vh.originalTrackTint);sw.setThumbTintList(vh.originalThumbTint);}
+                    }
+                    int settingId=getSettingId(map);
+                    boolean checked=(boolean)map.get("detail");
+                    if(sw.isChecked()!=checked)sw.setChecked(checked);
+                    // A recycled holder must not animate from a different preference.
+                    if(vh.boundSwitchId!=settingId)sw.jumpDrawablesToCurrentState();
+                    vh.boundSwitchId=settingId;
+                }finally{vh.writingSwitch=false;}
                 vh.seekAccessory.setVisibility(View.GONE);
                 String description = (String) map.get("desc");
                 if (TextUtils.isEmpty(description)) {
@@ -551,14 +603,13 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 }
             } else {
                 //Log.w("setting", "seek");
-                vh.layoutCell.setBackgroundResource(R.color.colorBackground);
                 vh.checkAccessory.setVisibility(View.GONE);
                 vh.seekAccessory.setVisibility(View.VISIBLE);
                 int max = (int) map.get("max");
-                vh.seekAccessory.setMax(max);
+                if(vh.seekAccessory.getMax()!=max)vh.seekAccessory.setMax(max);
                 int progress = (int) map.get("value");
                 //Log.w("seek", position+"/"+max+"/"+progress);
-                vh.seekAccessory.setProgress(progress);
+                if(vh.seekAccessory.getProgress()!=progress)vh.seekAccessory.setProgress(progress);
                 String detail = (String) map.get("detail");
                 if (detail == null || detail.length() == 0) vh.detailView.setVisibility(View.GONE);
                 else {
@@ -569,6 +620,7 @@ public class SettingAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if (headers.containsKey(position - 1)) {
                 vh.divider.setVisibility(View.GONE);
             } else vh.divider.setVisibility(View.VISIBLE);
+            com.dctimer.activity.ListGlass.row(vh.layoutCell,vh.divider,headers.containsKey(position-1),headers.containsKey(position+1)||position>=cells.size()-1);
         }
     }
 

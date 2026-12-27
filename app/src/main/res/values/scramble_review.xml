@@ -1,0 +1,14 @@
+<resources>
+    <string name="review_play">Play</string>
+    <string name="review_pause">Pause</string>
+    <string name="review_replay">Replay</string>
+    <string name="review_speed">Playback speed</string>
+    <string name="review_prev">Previous move</string>
+    <string name="review_next">Next move</string>
+    <string name="review_close">Close preview</string>
+    <string name="review_mode">Switch 2D / 3D</string>
+    <string name="review_reset">Reset view</string>
+    <string name="review_in">Zoom in</string>
+    <string name="review_out">Zoom out</string>
+    <string name="review_progress">Scramble progress</string>
+</resources>

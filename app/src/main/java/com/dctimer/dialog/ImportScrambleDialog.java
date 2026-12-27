@@ -25,7 +25,7 @@ public class ImportScrambleDialog extends DialogFragment {
     @NonNull
     @Override
     public Dialog onCreateDialog(@Nullable Bundle savedInstanceState) {
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         View view = getActivity().getLayoutInflater().inflate(R.layout.dialog_import_scramble, null);
         Spinner spinner = view.findViewById(R.id.sp_type);
         EditText editScramble = view.findViewById(R.id.edit_scramble);

@@ -72,6 +72,7 @@ public class WebActivity extends AppCompatActivity {
         if (title != null) toolbar.setTitle(title);
         setSupportActionBar(toolbar);
         toolbar.setBackgroundColor(APP.getBackgroundColor());
+        ListGlass.secondary(findViewById(android.R.id.content),findViewById(R.id.toolbar));
         toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

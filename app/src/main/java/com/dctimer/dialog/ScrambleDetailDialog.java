@@ -106,7 +106,7 @@ public class ScrambleDetailDialog extends DialogFragment {
             llHintx.setVisibility(View.GONE);
             tvHintx.setVisibility(View.GONE);
         }
-        AlertDialog.Builder buidler = new AlertDialog.Builder(getActivity());
+        AlertDialog.Builder buidler = new com.dctimer.activity.GlassDialogBuilder(getActivity());
         buidler.setTitle(R.string.action_scramble).setView(view)
                 .setPositiveButton(R.string.btn_ok, new DialogInterface.OnClickListener() {
                     @Override

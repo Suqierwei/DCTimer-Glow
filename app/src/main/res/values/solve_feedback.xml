@@ -1,0 +1,6 @@
+<resources>
+    <string name="solve_faster">↑ %1$s s faster than last time</string>
+    <string name="solve_slower">↓ %1$s s slower than last time</string>
+    <string name="solve_tie">Same as last time</string>
+    <string name="solve_record">★ New PB! You beat it by %1$s s</string>
+</resources>

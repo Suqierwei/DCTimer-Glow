@@ -104,6 +104,7 @@ public class GraphActivity extends AppCompatActivity {
 //        else if (graphType == 2) toolbar.setTitle(R.string.action_graph);
         setSupportActionBar(toolbar);
         toolbar.setBackgroundColor(APP.getBackgroundColor());
+        ListGlass.secondary(findViewById(android.R.id.content),findViewById(R.id.toolbar));
         toolbar.setNavigationOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
